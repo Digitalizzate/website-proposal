@@ -629,3 +629,7 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 .steel .h-lg em,.steel .split em .w>span{background:linear-gradient(100deg,#fff,#dfe6f7 60%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .steel .taste__imgs figure{border-color:#5b6b92;box-shadow:0 40px 80px rgba(10,20,50,.5)}
 .steel .gal__bar{background:rgba(255,255,255,.25)}
+
+/* galería: todas las imágenes del mismo tamaño */
+.gal figure,.gal figure:nth-child(even){margin-top:0;width:clamp(260px,26vw,380px);height:auto;aspect-ratio:4/5}
+.gal img{width:100%;height:100%;object-fit:cover}
