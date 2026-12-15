@@ -141,7 +141,7 @@ if (rrows) {
       <div class="rrow__feats" data-reveal>${r.amenities.slice(0, 4).map(a => `<span class="chip">${ico(a[0])}${a[1].replace(/ \(.*/, '')}</span>`).join('')}</div>
       <div class="rrow__cta" data-reveal>
         <a class="btn" href="habitacion.html?r=${r.slug}"><span>Ver habitación</span>${ico('arrow')}</a>
-        <span class="mute">3 h <b style="color:#fff;font-weight:400">Q300</b> · Noche <b style="color:#fff;font-weight:400">Q350</b></span>
+        <span class="mute">3 h <b style="color:inherit;font-weight:500">Q300</b> · Noche <b style="color:inherit;font-weight:500">Q350</b></span>
       </div>
     </div>
   </article>`).join('');
@@ -187,7 +187,7 @@ if (rp) {
     </div>
   </section>
 
-  <section class="section">
+  <section class="section light">
     <div class="wrap rlayout">
       <div>
         <p class="eyebrow" data-reveal>Habitación ${r.name}</p>
@@ -217,7 +217,7 @@ if (rp) {
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
+  <section class="section silver">
     <div class="wrap">
       <div class="sec-head"><p class="eyebrow">Sigue explorando</p><h2 class="h-lg split">Otras <em>habitaciones</em></h2></div>
       <div class="next">${ROOMS.filter(x => x !== r).slice(0, 4).map(x => `<a href="habitacion.html?r=${x.slug}" data-reveal data-cursor="Ver"><img src="${IMG(x.cover, 1)}" alt="" loading="lazy"><span><small>${x.kicker}</small><b>${x.name}</b></span></a>`).join('')}</div>

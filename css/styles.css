@@ -507,3 +507,63 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 .footer__brand img{margin-bottom:6px}
 .hero__body .eyebrow{text-shadow:0 1px 14px rgba(0,0,0,.8);color:#d5dcec}
 @media (max-width:900px){.about__badge{top:auto;bottom:-26px;left:-4px}.about{padding-bottom:20px}}
+
+/* ==========================================================
+   Secciones claras (blanco / plata) para equilibrar el azul
+   ========================================================== */
+.light,.silver{--line:rgba(10,26,58,.14);--mute:#5d6679;--silver:#4f5b78;--hi:#0a1a3a;color:#0a1a3a}
+.light{background:#f3f5f8}
+.silver{background:linear-gradient(180deg,#e4e7ed,#d3d8e1)}
+.exp.light,.exp.silver{border-color:rgba(10,26,58,.1)}
+.exp.silver{background:linear-gradient(180deg,#e4e7ed,#d3d8e1)}
+:is(.light,.silver) .lead{color:#2c3857}
+:is(.light,.silver) :is(.h-xl,.h-lg,.h-md) em,
+:is(.light,.silver) .split em .w>span{background:linear-gradient(100deg,#0a1a3a 0%,#3d5594 55%,#16356f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+:is(.light,.silver) .btn{border-color:rgba(10,26,58,.45);color:#0a1a3a}
+:is(.light,.silver) .btn::before{background:linear-gradient(110deg,#0a1a3a,#16356f)}
+:is(.light,.silver) .btn:hover{color:#fff;border-color:#0a1a3a}
+:is(.light,.silver) .btn--silver{background:linear-gradient(110deg,#0a1a3a,#16356f);color:#fff;border-color:transparent}
+:is(.light,.silver) .btn--silver::before{background:linear-gradient(110deg,#1d4590,#2a58b0)}
+:is(.light,.silver) .link-arrow{border-color:rgba(10,26,58,.4)}
+:is(.light,.silver) .link-arrow:hover{border-color:#0a1a3a}
+:is(.light,.silver) .eyebrow{color:#4f5b78}
+:is(.light,.silver) .about__media .b,:is(.light,.silver) .rrow__media .i{border-color:#f3f5f8;box-shadow:0 30px 60px rgba(10,26,58,.25)}
+:is(.light,.silver) .exp__item{background:#f6f7fa}
+:is(.light,.silver) .exp__item .ico{color:#16356f}
+:is(.light,.silver) .exp__item .n{color:rgba(10,26,58,.25)}
+:is(.light,.silver) .exp__item::before{background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(22,53,111,.12),transparent 60%)}
+:is(.light,.silver) .chip{color:#2c3857;background:#fff;border-color:rgba(10,26,58,.14)}
+:is(.light,.silver) .notice{background:#fff;color:#2c3857}
+:is(.light,.silver) .notice .ico{color:#16356f}
+:is(.light,.silver) .rrow__num{-webkit-text-stroke:1px var(--mood);opacity:.9}
+:is(.light,.silver) .rrow__kick{color:#16356f}
+:is(.light,.silver) .rrow{border-color:rgba(10,26,58,.12)}
+:is(.light,.silver) .amen li{background:#fff;color:#0a1a3a;border-color:rgba(10,26,58,.1)}
+:is(.light,.silver) .amen .ico{color:#16356f}
+:is(.light,.silver) .pk__card,:is(.light,.silver) .next a{color:#fff}
+:is(.light,.silver) .next small{color:#dfe5f1}
+:is(.light,.silver) .masonry figure::after{box-shadow:inset 0 0 0 1px rgba(10,26,58,.1)}
+:is(.light,.silver) .fld input,:is(.light,.silver) .fld textarea,:is(.light,.silver) .fld select{color:#0a1a3a;border-bottom-color:rgba(10,26,58,.35)}
+:is(.light,.silver) .fld select option{background:#fff;color:#0a1a3a}
+:is(.light,.silver) .fld input:focus,:is(.light,.silver) .fld textarea:focus,:is(.light,.silver) .fld select:focus{border-color:#0a1a3a}
+:is(.light,.silver) .fld::after{background:#16356f}
+:is(.light,.silver) .fld label{color:#5d6679}
+:is(.light,.silver) .fld input:focus+label,:is(.light,.silver) .fld input:not(:placeholder-shown)+label,:is(.light,.silver) .fld textarea:focus+label,:is(.light,.silver) .fld textarea:not(:placeholder-shown)+label,:is(.light,.silver) .fld.sel label{color:#4f5b78}
+:is(.light,.silver) .fld.sel::before{border-color:#4f5b78}
+:is(.light,.silver) .cform__ok{color:#1c6b47;background:rgba(60,160,110,.12);border-color:rgba(40,130,90,.4)}
+:is(.light,.silver) .map{border-color:rgba(10,26,58,.15);box-shadow:0 30px 60px rgba(10,26,58,.18)}
+:is(.light,.silver) .map__pin{color:#fff}
+:is(.light,.silver) .faq summary i::before,:is(.light,.silver) .faq summary i::after{background:#0a1a3a}
+:is(.light,.silver) .faq details[open] summary i{background:#0a1a3a}
+:is(.light,.silver) .faq details[open] summary i::before,:is(.light,.silver) .faq details[open] summary i::after{background:#fff}
+:is(.light,.silver) .faq details p{color:#2c3857}
+:is(.light,.silver) .faq details{border-color:rgba(10,26,58,.14)}
+/* tarjeta de reserva: se mantiene azul marino sobre fondo claro */
+:is(.light,.silver) .rside{--line:rgba(190,200,222,.18);--mute:#9aa4b9;--silver:#b8bec9;--hi:#eef1f6;color:#eef1f6;box-shadow:0 40px 80px rgba(10,26,58,.3)}
+:is(.light,.silver) .rside .btn--silver{background:linear-gradient(110deg,#fff,#bcc6dd 55%,#eef2fb);color:#0a1a3a}
+:is(.light,.silver) .rside .btn--silver:hover{color:#fff}
+:is(.light,.silver) .rside .eyebrow{color:#b8bec9}
+:is(.light,.silver) .rside .opt{border-color:rgba(190,200,222,.2)}
+:is(.light,.silver) .rside .opt:has(input:checked){border-color:#fff}
+:is(.light,.silver) .rrow__num{-webkit-text-stroke:1px color-mix(in srgb,var(--mood) 70%,#0a1a3a)}
+:is(.light,.silver) .rrow__media::after{opacity:.55}
