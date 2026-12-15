@@ -29,3 +29,9 @@ así que funciona en `usuario.github.io/repo/`.
 - Textos, precios (Q300 / Q350 / fee Q100) y datos de contacto vienen del sitio actual.
 - Las reservas abren WhatsApp con el mensaje prellenado (propuesta; no hay backend).
 - Las fotos son propiedad del cliente; para producción conviene pedir los originales.
+
+## Propuesta 2 — "La llave" (`/v2/`)
+Segunda dirección de diseño, totalmente distinta: fondo claro, color plano, tipografía grande (Syne + Jost)
+y cada habitación como una tarjeta-llave que inunda la página con su color. Comparte las fotos (`assets/img`)
+y los datos (`js/rooms.js`) con la propuesta 1. Páginas: `v2/index.html`, `v2/habitaciones.html`,
+`v2/habitacion.html?r=<slug>`, `v2/contacto.html`.
