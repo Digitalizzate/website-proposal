@@ -599,3 +599,9 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 .exp.silver .exp__item::before{border-radius:20px;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(150,175,255,.2),transparent 60%)}
 /* paquetes: fondo blanco puro */
 #paquetes.light{background:#fff}
+
+/* cinta de habitaciones: azul marino */
+.marquee{background:linear-gradient(180deg,#0a1a3a,#0d2250);border-block:1px solid rgba(190,200,222,.16)}
+.marquee span{-webkit-text-stroke:1px rgba(214,222,240,.6)}
+.marquee span::after{color:#b8bec9}
+.marquee span:hover{color:#fff}
