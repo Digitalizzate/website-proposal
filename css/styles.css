@@ -605,3 +605,11 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 .marquee span{-webkit-text-stroke:1px rgba(214,222,240,.6)}
 .marquee span::after{color:#b8bec9}
 .marquee span:hover{color:#fff}
+
+/* contacto: tarjetas dentro de la sección clara, sin solaparse con el hero */
+.light .ccards{margin-top:0;margin-bottom:clamp(50px,7vw,90px)}
+.light .ccard{background:#fff;border-color:rgba(10,26,58,.12);backdrop-filter:none;box-shadow:0 18px 40px rgba(10,26,58,.08);color:#0a1a3a}
+.light .ccard:hover{transform:translateY(-6px);border-color:#16356f;box-shadow:0 26px 50px rgba(10,26,58,.16)}
+.light .ccard .ico{color:#16356f}
+.light .ccard h3{color:#4f5b78}
+.light .map iframe{filter:grayscale(.35) contrast(.95) brightness(1.02)}
