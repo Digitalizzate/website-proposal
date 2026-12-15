@@ -586,3 +586,16 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 .marquee span{-webkit-text-stroke:1px rgba(10,26,58,.55)}
 .marquee span::after{color:#16356f}
 .marquee span:hover{color:#0a1a3a}
+
+/* experiencia: fondo degradado blanco→azul plata, tarjetas azul marino */
+.exp.silver{background:linear-gradient(115deg,#ffffff 0%,#d4dcee 52%,#f4f6fb 100%)}
+.exp.silver .exp__grid{background:transparent;border:0;gap:18px;overflow:visible}
+.exp.silver .exp__item{background:linear-gradient(160deg,#102a5c,#091a3d);color:#eef1f6;border-radius:20px;border:1px solid rgba(255,255,255,.08);box-shadow:0 24px 50px rgba(10,26,58,.28);transition:transform .5s var(--ease),box-shadow .5s}
+.exp.silver .exp__item:hover{transform:translateY(-8px);box-shadow:0 34px 60px rgba(10,26,58,.38)}
+.exp.silver .exp__item h3{color:#fff}
+.exp.silver .exp__item p{color:#aeb8cf}
+.exp.silver .exp__item .ico{color:#cdd6ec}
+.exp.silver .exp__item .n{color:rgba(255,255,255,.3)}
+.exp.silver .exp__item::before{border-radius:20px;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(150,175,255,.2),transparent 60%)}
+/* paquetes: fondo blanco puro */
+#paquetes.light{background:#fff}
