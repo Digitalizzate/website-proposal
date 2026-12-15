@@ -567,3 +567,22 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 :is(.light,.silver) .rside .opt:has(input:checked){border-color:#fff}
 :is(.light,.silver) .rrow__num{-webkit-text-stroke:1px color-mix(in srgb,var(--mood) 70%,#0a1a3a)}
 :is(.light,.silver) .rrow__media::after{opacity:.55}
+
+/* barra de reserva clara + cinta plateada: rompen el azul tras el hero */
+.book .rform{background:rgba(247,249,252,.96);border-color:rgba(255,255,255,.7);box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 6px rgba(255,255,255,.08);color:#0a1a3a}
+.book .rform .f{border-color:rgba(10,26,58,.12)}
+.book .rform .f:hover,.book .rform .f:focus-within{background:rgba(10,26,58,.04)}
+.book .rform label{color:#4f5b78}
+.book .rform select,.book .rform input{color:#0a1a3a;color-scheme:light}
+.book .rform select option{background:#fff;color:#0a1a3a}
+.book .rform .f--sel::after{border-color:#4f5b78}
+.book .rform .go{background:linear-gradient(110deg,#0a1a3a,#16356f);color:#fff}
+.book .rform .go::before{background:linear-gradient(110deg,#1d4590,#2a58b0)}
+.book .rform .go:hover{color:#fff}
+.book .rform__note{border-top-color:rgba(10,26,58,.12);color:#5d6679;background:rgba(10,26,58,.03)}
+.book .rform__note b{color:#0a1a3a;font-weight:500}
+.marquee{margin-top:0;border:0;background:linear-gradient(180deg,#e4e7ed,#cfd4de);padding:30px 0;position:relative;top:0}
+.book{margin-bottom:70px}
+.marquee span{-webkit-text-stroke:1px rgba(10,26,58,.55)}
+.marquee span::after{color:#16356f}
+.marquee span:hover{color:#0a1a3a}
