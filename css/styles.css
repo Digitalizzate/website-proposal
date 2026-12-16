@@ -1176,3 +1176,6 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
   .phero__bg--flat img{object-position:78% center}
 }
 @media (max-width:900px){.phero--flat::after{background:linear-gradient(90deg,rgba(5,16,48,.78) 0%,rgba(5,16,48,.4) 52%,rgba(5,16,48,0) 85%)}}
+/* tarjetas de contacto: mismo tamaño de letra en teléfono, WhatsApp, correo y dirección */
+.ccard p,.ccard p.sm,.ccard a p{font:300 1.02rem/1.45 var(--serif);letter-spacing:0}
+@media (max-width:900px){.ccard p,.ccard p.sm,.ccard a p{font-size:1.02rem}}
