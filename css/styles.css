@@ -1145,3 +1145,7 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 @media (max-width:700px){.hero{min-height:calc(100svh - 52px);height:auto}}
 .light .rc .btn.rc__more,.light .rc .btn.rc__more:hover{color:#0a1a3a;border-color:transparent}
 .light .rc .btn.rc__more span{color:#0a1a3a}
+/* contacto: mismo alto que los demás encabezados */
+.phero.phero--flat{min-height:62svh;padding-bottom:70px}
+@media (max-width:700px){.phero.phero--flat{min-height:62svh}}
+.ccard p.sm{font-size:.82rem;letter-spacing:-.01em}
