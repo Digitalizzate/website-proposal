@@ -1149,3 +1149,6 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 .phero.phero--flat{min-height:62svh;padding-bottom:70px}
 @media (max-width:700px){.phero.phero--flat{min-height:62svh}}
 .ccard p.sm{font-size:.82rem;letter-spacing:-.01em}
+
+/* encabezados: misma estructura (migas, título, descripción corta) */
+.phero__lead,.rhero__body .phero__lead{color:#dfe5f1;max-width:46ch;font-size:1.12rem}

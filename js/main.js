@@ -217,8 +217,8 @@ if (rp) {
     <div class="rhero__img"><img src="${IMG(r.hero)}" alt="Habitación ${r.name}" data-parallax=".1"></div>
     <div class="wrap rhero__body">
       <div class="crumbs" data-reveal><a href="index.html">Inicio</a><span>/</span><a href="habitaciones.html">Habitaciones</a><span>/</span><span>${r.name}</span></div>
-      <span class="script" data-reveal data-d=".1s">${r.kicker}</span>
       <h1 class="h-xl split" id="rTitle">${r.name}</h1>
+      <p class="lead phero__lead" data-reveal data-d=".2s">${r.short}</p>
     </div>
   </section>
 
@@ -279,6 +279,7 @@ if (pp) {
     <div class="wrap">
       <div class="crumbs" data-reveal><a href="index.html">Inicio</a><span>/</span><a href="index.html#paquetes">Paquetes</a><span>/</span><span>${p.name}</span></div>
       <h1 class="h-xl split">${p.name}</h1>
+      <p class="lead phero__lead" data-reveal data-d=".2s">${p.text}</p>
     </div>
   </header>
   <section class="section light">
