@@ -678,3 +678,53 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 @keyframes galrun{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.gal{overflow-x:auto}.gal__track{animation:none}}
 .hero h1.hero-title{max-width:17ch;font-size:clamp(2.6rem,5.6vw,5.6rem)}
+
+/* ===== habitaciones: tarjetas con recorrido de fotos ===== */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:end;margin-bottom:clamp(50px,6vw,80px)}
+@media (max-width:860px){.intro{grid-template-columns:1fr}}
+.rcards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.rc{display:flex;flex-direction:column;background:linear-gradient(165deg,#12306f 0%,#0a1a3a 60%,#071636 100%);color:#eef1f6;border-radius:22px;overflow:hidden;box-shadow:0 26px 50px rgba(10,26,58,.22);transition:transform .5s var(--ease),box-shadow .5s}
+.rc:hover{transform:translateY(-8px);box-shadow:0 38px 70px rgba(10,26,58,.34)}
+.rc__media{position:relative;display:block;aspect-ratio:4/4.4;overflow:hidden}
+.rc__media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s ease,transform 5s ease}
+.rc__media img.on{opacity:1;transform:scale(1)}
+.rc__media::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--mood);box-shadow:0 0 30px 6px var(--mood);opacity:.9}
+.rc__dots{position:absolute;left:18px;bottom:16px;display:flex;gap:6px;z-index:2}
+.rc__dots i{width:18px;height:2px;background:rgba(255,255,255,.4);transition:background .3s,width .3s}
+.rc__dots i.on{background:#fff;width:30px}
+.rc__body{display:grid;gap:16px;padding:26px 26px 28px;flex:1;align-content:start}
+.rc__body h2{font:400 clamp(1.7rem,2.4vw,2.2rem)/1.1 var(--serif);color:#fff}
+.rc__body p{color:#b4bfd8;font-size:.97rem;line-height:1.6}
+.rc__plans{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.14);margin-top:auto}
+.rc__plans li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.9rem;color:#d3daea}
+.rc__plans b{font:400 1.2rem/1 var(--serif);color:#fff}
+.rc__cta{display:flex;gap:10px;flex-wrap:wrap}
+.rc .btn--sm{padding:12px 20px}
+.light .rc .btn:not(.btn--silver){border-color:rgba(255,255,255,.5);color:#fff}
+.light .rc .btn:not(.btn--silver)::before{background:#fff}
+.light .rc .btn:not(.btn--silver):hover{color:#0a1a3a;border-color:#fff}
+.light .rc .btn--silver{background:linear-gradient(110deg,#fff,#bcc6dd 55%,#eef2fb);color:#0a1a3a}
+.light .rc .btn--silver::before{background:linear-gradient(110deg,#2a58b0,#1d4590)}
+.light .rc .btn--silver:hover{color:#fff}
+@media (max-width:1000px){.rcards{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.rcards{grid-template-columns:1fr}}
+.pk__big{font-size:1rem;color:#b4bfd8;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);padding:14px 0}
+.pk__big b{font:300 2.4rem/1 var(--serif);color:#fff}
+.rside .btn:not(.btn--silver){border-color:rgba(255,255,255,.5);color:#fff}
+.rside .btn:not(.btn--silver)::before{background:#fff}
+.rside .btn:not(.btn--silver):hover{color:#0a1a3a}
+
+/* cursor: mitad de tamaño y visible sobre fondos claros */
+.cursor{mix-blend-mode:difference}
+.cursor__dot{mix-blend-mode:normal;background:#fff;width:5px;height:5px;margin:-2.5px}
+.cursor__ring{width:22px;height:22px;margin:-11px;border:1.5px solid #fff}
+.cursor.is-link .cursor__ring{width:35px;height:35px;margin:-17.5px;background:rgba(255,255,255,.15)}
+.cursor.is-label .cursor__ring{width:46px;height:46px;margin:-23px;background:#fff;border-color:#fff}
+.cursor__ring b{font-size:.5rem;letter-spacing:.08em;color:#000}
+
+/* tarjetas de contacto en azul marino */
+.light .ccard{background:linear-gradient(165deg,#12306f 0%,#0a1a3a 65%,#071636 100%);border-color:rgba(255,255,255,.1);color:#fff;box-shadow:0 22px 44px rgba(10,26,58,.25)}
+.light .ccard:hover{border-color:rgba(255,255,255,.4);box-shadow:0 30px 56px rgba(10,26,58,.38)}
+.light .ccard .ico{color:#cdd6ec}
+.light .ccard h3{color:#aeb8cf}
+.light .ccard p,.light .ccard a{color:#fff}

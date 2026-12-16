@@ -105,10 +105,10 @@ if (panels) {
 const pk = $('#pk');
 if (pk) {
   pk.innerHTML = PACKAGES.map(p => `
-  <article class="pk__card" data-tilt data-cursor="Cotizar">
+  <article class="pk__card" data-tilt data-cursor="Ver">
     <img src="${IMG(p.img)}" alt="${p.name}" loading="lazy"><i class="pk__shine"></i>
     <div class="pk__body"><div class="pk__price">${Q(p.price)}<small>desde</small></div><h3>${p.name}</h3><p>${p.text}</p>
-    <a class="link-arrow" href="https://wa.me/${WA}?text=${encodeURIComponent('Hola Balmoral, quisiera cotizar el ' + p.name)}" target="_blank" rel="noopener">Cotizar ${ico('arrow')}</a></div>
+    <a class="link-arrow" href="paquete.html?p=${p.id}">Ver más ${ico('arrow')}</a></div>
   </article>`).join('');
 }
 const gal = $('#gal');
@@ -119,26 +119,32 @@ if (gal) {
   gal.addEventListener('click', e => { const c = e.target.closest('[data-clone]'); if (c) { const o = $$('[data-lightbox="gal"]').find(x => x.dataset.full === c.dataset.full); if (o) o.click(); } });
 }
 /* ========== render: listado ========== */
-const rrows = $('#rrows');
-if (rrows) {
-  rrows.innerHTML = ROOMS.map((r, i) => `
-  <article class="rrow" style="--mood:${r.mood}">
-    <div class="rrow__media">
-      <a class="m" data-reveal="mask" href="habitacion.html?r=${r.slug}" data-cursor="Ver"><img src="${IMG(r.hero)}" alt="Habitación ${r.name}" loading="lazy" data-parallax="-.05"></a>
-      <div class="i" data-reveal data-d=".2s"><img src="${IMG(r.inset, 1)}" alt="" loading="lazy"></div>
-    </div>
-    <div class="rrow__text">
-      <span class="rrow__num" data-reveal>0${i + 1}</span>
-      <span class="rrow__kick" data-reveal>${r.kicker}</span>
-      <h2 class="h-lg split">${r.name}</h2>
-      <p class="lead" data-reveal>${r.short} ${r.long.split('. ')[0]}.</p>
-      <div class="rrow__feats" data-reveal>${r.amenities.slice(0, 4).map(a => `<span class="chip">${ico(a[0])}${a[1].replace(/ \(.*/, '')}</span>`).join('')}</div>
-      <div class="rrow__cta" data-reveal>
-        <a class="btn" href="habitacion.html?r=${r.slug}"><span>Ver habitación</span>${ico('arrow')}</a>
-        <span class="mute">3 h <b style="color:inherit;font-weight:500">Q300</b> · Noche <b style="color:inherit;font-weight:500">Q350</b></span>
+const rcards = $('#rcards');
+if (rcards) {
+  const plans = TARIFAS.plans.map(p => `<li><span>${p.name}</span><b>${Q(p.price)}</b></li>`).join('');
+  rcards.innerHTML = ROOMS.map((r, i) => `
+  <article class="rc" style="--mood:${r.mood};--d:${(i % 3) * .1}s" data-reveal>
+    <a class="rc__media" href="habitacion.html?r=${r.slug}" data-cursor="Ver" aria-label="${r.full}">
+      ${r.images.slice(0, 4).map((n, k) => `<img src="${IMG(n, k > 0 ? 1 : 0)}" alt="${k ? '' : r.full}" class="${k ? '' : 'on'}" loading="${i < 3 && !k ? 'eager' : 'lazy'}">`).join('')}
+      <span class="rc__dots">${r.images.slice(0, 4).map((n, k) => `<i class="${k ? '' : 'on'}"></i>`).join('')}</span>
+    </a>
+    <div class="rc__body">
+      <h2>${r.full}</h2>
+      <p>${r.short}</p>
+      <ul class="rc__plans">${plans}</ul>
+      <div class="rc__cta">
+        <a class="btn btn--sm" href="habitacion.html?r=${r.slug}"><span>Ver más</span></a>
+        <a class="btn btn--sm btn--silver" href="reservar.html?room=${encodeURIComponent(r.name)}"><span>Reserva ahora</span></a>
       </div>
     </div>
   </article>`).join('');
+  /* cada tarjeta recorre sus fotos al pasar el cursor */
+  $$('.rc', rcards).forEach(card => {
+    const im = $$('.rc__media img', card), dots = $$('.rc__dots i', card); let k = 0, t;
+    const go = n => { k = (n + im.length) % im.length; im.forEach((x, j) => x.classList.toggle('on', j === k)); dots.forEach((x, j) => x.classList.toggle('on', j === k)); };
+    card.addEventListener('mouseenter', () => { go(1); t = setInterval(() => go(k + 1), 1200); });
+    card.addEventListener('mouseleave', () => { clearInterval(t); go(0); });
+  });
 }
 const tar = $('#tarifas');
 if (tar) {
@@ -146,7 +152,7 @@ if (tar) {
   <div class="tar__card spot" data-reveal>
     <h3>${p.name}</h3><div class="tar__price"><small>Q</small>${p.price}</div><p>${p.desc}</p>
     <ul><li>${ico('check')}Mismas tarifas en todas las habitaciones</li><li>${ico('check')}Elige hora de entrada dentro del horario</li></ul>
-    <button class="btn btn--silver" data-reserve><span>Reservar este plan</span>${ico('arrow')}</button>
+    <button class="btn btn--silver" data-reserve><span>Reserva ahora</span>${ico('arrow')}</button>
   </div>`).join('');
 }
 
@@ -158,24 +164,17 @@ if (rp) {
   const idx = ROOMS.indexOf(r);
   document.title = `Habitación ${r.name} — Autohotel Balmoral`;
   document.documentElement.style.setProperty('--mood', r.mood);
-  const swatches = [['', 'Natural'], ['#4d7cff', 'Azul'], ['#9a6bff', 'Violeta'], ['#ff6fb5', 'Rosa'], ['#ffb454', 'Ámbar'], ['#ff3b4e', 'Rojo']];
   rp.innerHTML = `
   <section class="rhero" id="rhero">
     <div class="rhero__img"><img src="${IMG(r.hero)}" alt="Habitación ${r.name}" data-parallax=".1"></div>
-    <div class="rhero__tint"></div><div class="rhero__glow"></div>
     <div class="wrap rhero__body">
       <div class="crumbs" data-reveal><a href="index.html">Inicio</a><span>/</span><a href="habitaciones.html">Habitaciones</a><span>/</span><span>${r.name}</span></div>
       <span class="script" data-reveal data-d=".1s">${r.kicker}</span>
       <h1 class="h-xl split" id="rTitle">${r.name}</h1>
       <div class="rhero__row">
         <div style="display:flex;gap:18px;flex-wrap:wrap" data-reveal data-d=".3s">
-          <a class="btn btn--silver" href="#reservar-hab" data-magnetic><span>Reservar</span>${ico('arrow')}</a>
+          <a class="btn btn--silver" href="#reservar-hab" data-magnetic><span>Reserva ahora</span>${ico('arrow')}</a>
           <a class="btn" href="#galeria"><span>Ver galería</span></a>
-        </div>
-        <div class="mood" data-reveal data-d=".4s">
-          <span class="mood__label">Prueba la iluminación · simulación</span>
-          <div class="mood__sw">${swatches.map((s, i) => `<button type="button" style="--c:${s[0] || '#fff'}" data-c="${s[0]}" data-n="${s[1]}" class="${i ? '' : 'is-on'}" aria-label="Ambiente ${s[1]}"></button>`).join('')}</div>
-          <span class="mood__tag">Ambiente: <b id="moodName" style="font-weight:400">Natural</b></span>
         </div>
       </div>
     </div>
@@ -184,20 +183,20 @@ if (rp) {
   <section class="section light">
     <div class="wrap rlayout">
       <div>
-        <p class="eyebrow" data-reveal>Habitación ${r.name}</p>
+        <p class="eyebrow" data-reveal>${r.full}</p>
         <h2 class="h-lg split" style="margin:22px 0 28px">${r.title}</h2>
         <p class="lead" data-reveal>${r.long}</p>
 
-        <h3 class="h-md" style="margin-top:70px" data-reveal>Tu habitación <em>incluye</em></h3>
+        <h3 class="h-md" style="margin-top:70px" data-reveal>Nuestra habitación <em>incluye</em></h3>
         <ul class="amen">${r.amenities.map((a, i) => `<li data-reveal style="--d:${(i % 3) * .08}s">${ico(a[0])}<span>${a[1]}</span></li>`).join('')}</ul>
 
-        <h3 class="h-md" style="margin-top:90px" id="galeria" data-reveal>Explora <em>la habitación</em></h3>
+        <h3 class="h-md" style="margin-top:90px" id="galeria" data-reveal>Explora <em>nuestra habitación</em></h3>
         <div class="masonry">${r.images.map((n, i) => `<figure data-reveal style="--d:${(i % 3) * .1}s" data-cursor="Ampliar"><img src="${IMG(n, 1)}" data-full="${IMG(n)}" data-lightbox="room" alt="Habitación ${r.name} — foto ${i + 1}" loading="lazy"></figure>`).join('')}</div>
       </div>
 
       <aside class="rside" id="reservar-hab" data-reveal="left">
         <p class="eyebrow">Reserva</p>
-        <h3>Elige tu plan</h3>
+        <h3>Reserva tu habitación</h3>
         <form id="sideForm" style="display:grid;gap:18px">
           ${TARIFAS.plans.map((p, i) => `<label class="opt"><input type="radio" name="plan" value="${p.id}" ${i ? '' : 'checked'}><b>${p.name}<span>${Q(p.price)}</span></b><small>${p.desc}</small></label>`).join('')}
           <div class="two">
@@ -222,25 +221,55 @@ if (rp) {
     <div class="cta__bg"><img src="${IMG(ROOMS[(idx + 2) % ROOMS.length].hero)}" alt="" loading="lazy" data-parallax=".08"></div>
     <div class="wrap">
       <span class="script" data-reveal>Escápate a una experiencia inolvidable</span>
-      <h2 class="h-lg split">Tu próxima noche <em>empieza aquí</em></h2>
-      <p data-reveal>Atención discreta, rápida y personalizada. Escríbenos y te ayudamos a reservar.</p>
-      <a class="btn btn--silver" href="https://wa.me/${WA}" target="_blank" rel="noopener" data-magnetic><span>Hacer una reserva</span>${ico('wa')}</a>
+      <h2 class="h-lg split">¿Tienes dudas o quieres <em>reservar</em>?</h2>
+      <p data-reveal>En Autohotel Balmoral te brindamos atención discreta, rápida y personalizada. Si deseas reservar una habitación, cotizar un paquete o consultar disponibilidad, envíanos un mensaje y con gusto te atenderemos.</p>
+      <a class="btn btn--silver" href="reservar.html?room=${encodeURIComponent(r.name)}" data-magnetic><span>Hacer una reserva</span>${ico('arrow')}</a>
     </div>
   </section>`;
 
-  const hero = $('#rhero');
-  $$('.mood__sw button', hero).forEach(b => b.addEventListener('click', () => {
-    $$('.mood__sw button', hero).forEach(x => x.classList.toggle('is-on', x === b));
-    const c = b.dataset.c;
-    hero.style.setProperty('--tint', c || 'transparent');
-    hero.style.setProperty('--tint-o', c ? .55 : 0);
-    hero.style.setProperty('--glow-o', c ? .85 : 0);
-    $('#moodName').textContent = b.dataset.n;
-  }));
   const sf = $('#sideForm'), tm = $('[name=time]', sf);
   const sync = () => { const n = $('[name=plan]:checked', sf).value === 'noche'; tm.disabled = n; if (n) tm.value = '20:00'; tm.parentElement.style.opacity = n ? .45 : 1; };
   $$('[name=plan]', sf).forEach(x => x.addEventListener('change', sync)); sync();
   sf.addEventListener('submit', e => { e.preventDefault(); const d = Object.fromEntries(new FormData(sf)); d.room = r.name; d.time = tm.value; location.href = 'reservar.html?' + new URLSearchParams(d).toString(); });
+}
+
+/* ========== página de paquete ========== */
+const pp = $('#pkgPage');
+if (pp) {
+  const p = PACKAGES.find(x => x.id === new URLSearchParams(location.search).get('p')) || PACKAGES[2];
+  document.title = `${p.name} — Autohotel Balmoral`;
+  const msg = `https://wa.me/${WA}?text=${encodeURIComponent('Hola Balmoral, quisiera reservar el ' + p.name)}`;
+  pp.innerHTML = `
+  <header class="phero" style="min-height:62svh">
+    <div class="phero__bg"><img src="${IMG(p.images[0])}" alt="" data-parallax=".1"></div>
+    <div class="wrap">
+      <div class="crumbs" data-reveal><a href="index.html">Inicio</a><span>/</span><a href="index.html#paquetes">Paquetes</a><span>/</span><span>${p.name}</span></div>
+      <h1 class="h-xl split">${p.name}</h1>
+      <div data-reveal data-d=".3s"><a class="btn btn--silver" href="#reservar-paquete" data-magnetic><span>Reserva ahora</span>${ico('arrow')}</a></div>
+    </div>
+  </header>
+  <section class="section light">
+    <div class="wrap rlayout">
+      <div>
+        <h2 class="h-lg split" style="margin-bottom:28px">${p.title}</h2>
+        ${p.long.map(t => `<p class="lead" style="margin-bottom:20px" data-reveal>${t}</p>`).join('')}
+        <h3 class="h-md" style="margin-top:60px" data-reveal>El paquete <em>incluye</em></h3>
+        <ul class="amen">${p.includes.map(a => `<li data-reveal>${ico(a[0])}<span>${a[1]}</span></li>`).join('')}</ul>
+        <div class="masonry" style="margin-top:60px">${p.images.map((n, i) => `<figure data-reveal data-cursor="Ampliar"><img src="${IMG(n, 1)}" data-full="${IMG(n)}" data-lightbox="pkg" alt="${p.name} — foto ${i + 1}" loading="lazy"></figure>`).join('')}</div>
+      </div>
+      <aside class="rside" id="reservar-paquete" data-reveal="left">
+        <p class="eyebrow">Paquete</p>
+        <h3>${p.name}</h3>
+        <p class="pk__big">Precio del paquete <b>${Q(p.price)}</b></p>
+        <a class="btn btn--silver btn--block" href="${msg}" target="_blank" rel="noopener"><span>Reserva ahora</span>${ico('wa')}</a>
+        <a class="btn btn--block" href="reservar.html"><span>Reservar una habitación</span></a>
+      </aside>
+    </div>
+  </section>
+  <section class="section silver">
+    <div class="wrap"><div class="sec-head"><h2 class="h-lg split">Otros <em>paquetes</em></h2></div>
+      <div class="pk">${PACKAGES.filter(x => x !== p).map(x => `<article class="pk__card" data-tilt data-cursor="Ver"><img src="${IMG(x.img)}" alt="${x.name}" loading="lazy"><i class="pk__shine"></i><div class="pk__body"><div class="pk__price">${Q(x.price)}</div><h3>${x.name}</h3><p>${x.text}</p><a class="link-arrow" href="paquete.html?p=${x.id}">Ver más ${ico('arrow')}</a></div></article>`).join('')}</div></div>
+  </section>`;
 }
 
 /* ========== página de reserva ========== */
