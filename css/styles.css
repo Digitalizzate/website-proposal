@@ -954,10 +954,10 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
   .hero__cta .btn{padding:14px 22px;font-size:.7rem}
 }
 
-/* sello "Autohotel Balmoral · Guatemala": centrado y con aire en celular */
+/* sello "Autohotel Balmoral · Guatemala": arriba como en escritorio, pero centrado en celular */
 @media (max-width:900px){
-  .about__media .b{display:none}
-  .about__media{display:grid;justify-items:center}
-  .about__media .a{width:100%}
-  .about__badge{position:relative;left:auto;top:auto;bottom:auto;margin:-66px 0 64px;z-index:2}
+  .about__media .b{display:block}
+  .about__media{display:block;width:100%;max-width:520px;margin-inline:auto;margin-top:46px;margin-bottom:56px}
+  .about__badge{position:absolute;left:50%;right:auto;top:-52px;bottom:auto;margin:0;transform:translateX(-50%);z-index:3}
+  .about{padding-top:30px}
 }
