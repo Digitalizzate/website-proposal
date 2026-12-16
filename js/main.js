@@ -286,9 +286,9 @@ if (pp) {
       <div>
         <h2 class="h-lg split" style="margin-bottom:28px">${p.title}</h2>
         ${p.long.map(t => `<p class="lead" style="margin-bottom:20px" data-reveal>${t}</p>`).join('')}
+        ${p.video ? `<div class="pvideo" data-reveal style="margin:34px 0 0"><video controls playsinline preload="none" poster="${p.poster}"><source src="${p.video}" type="video/mp4"></video></div>` : ''}
         <h3 class="h-md" style="margin-top:60px" data-reveal>El paquete <em>incluye</em></h3>
         <ul class="amen amen--check">${p.includes.map(a => `<li data-reveal>${ico('check')}<span>${a[1]}</span></li>`).join('')}</ul>
-        ${p.video ? `<h3 class="h-md" style="margin-top:60px" data-reveal>Mira el <em>paquete</em></h3><div class="pvideo" data-reveal><video controls playsinline preload="none" poster="${p.poster}"><source src="${p.video}" type="video/mp4"></video></div>` : ''}
         <div class="masonry" style="margin-top:50px">${p.images.map((n, i) => `<figure data-reveal data-cursor="Ampliar"><img src="${IMG(n, 1)}" data-full="${IMG(n)}" data-lightbox="pkg" alt="${p.name} — foto ${i + 1}" loading="lazy"></figure>`).join('')}</div>
       </div>
       <aside class="rside" id="reservar-paquete" data-reveal="left">
