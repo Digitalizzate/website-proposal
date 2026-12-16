@@ -132,6 +132,41 @@ if (rcards) {
     card.addEventListener('mouseleave', () => { clearInterval(t); go(0); });
   });
 }
+/* ========== propuesta C: panorama inmersivo ========== */
+const pano = $('#pano');
+if (pano) {
+  pano.innerHTML = `
+  <div class="pano__bg">${ROOMS.map((r, i) => `<img src="${IMG(r.hero)}" alt="${r.name}" class="${i ? '' : 'on'}" ${i ? 'loading="lazy"' : ''}>`).join('')}</div>
+  <div class="pano__shade"></div>
+  <div class="wrap pano__body">
+    <p class="pano__tag">Habitaciones</p>
+    <div class="pano__txt" id="panoTxt"></div>
+  </div>
+  <div class="wrap pano__nav">
+    <div class="pano__tabs">${ROOMS.map((r, i) => `<button type="button" class="${i ? '' : 'on'}" data-i="${i}"><i></i><span>${r.name}</span></button>`).join('')}</div>
+    <div class="pano__arrows"><button type="button" data-d="-1" aria-label="Anterior">&#8249;</button><button type="button" data-d="1" aria-label="Siguiente">&#8250;</button></div>
+  </div>`;
+  const imgs = $$('.pano__bg img', pano), tabs = $$('.pano__tabs button', pano), txt = $('#panoTxt');
+  let cur = 0, tm;
+  const paint = i => {
+    const r = ROOMS[i];
+    txt.classList.remove('in'); void txt.offsetWidth;
+    txt.innerHTML = `<h2>${r.name}</h2><p>${r.short}</p>
+      <div class="pano__cta"><a class="pano__more" href="habitacion.html?r=${r.slug}">Ver más</a>
+      <div class="sc__seg">${TARIFAS.plans.map(p => `<a href="producto.html?r=${r.slug}&plan=${p.id}"><small>Reservar</small><span>${p.id === 'noche' ? 'Toda la noche' : '3 horas'}</span><b>${Q(p.price)}</b></a>`).join('')}</div></div>`;
+    txt.classList.add('in');
+  };
+  const go = i => {
+    cur = (i + ROOMS.length) % ROOMS.length;
+    imgs.forEach((m, k) => m.classList.toggle('on', k === cur));
+    tabs.forEach((m, k) => { m.classList.remove('on'); void m.offsetWidth; m.classList.toggle('on', k === cur); });
+    paint(cur); clearTimeout(tm); tm = setTimeout(() => go(cur + 1), 7500);
+  };
+  tabs.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  $$('.pano__arrows button', pano).forEach(b => b.addEventListener('click', () => go(cur + +b.dataset.d)));
+  go(0);
+}
+
 /* ========== propuesta B: escaparate de habitaciones ========== */
 const sc = $('#showcase');
 if (sc) {

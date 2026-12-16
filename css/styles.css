@@ -1029,3 +1029,51 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 .phero--flat{min-height:min(56.25vw,84svh);padding-bottom:clamp(40px,6vw,90px)}
 .phero--flat .script{color:#dfe5f1}
 @media (max-width:700px){.phero--flat{min-height:78svh}}
+
+
+/* ===== propuesta C: panorama inmersivo (pantalla completa) ===== */
+.pano{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;background:#050b1c}
+.pano__bg{position:absolute;inset:0;z-index:-2}
+.pano__bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.5s ease,transform 9s linear}
+.pano__bg img.on{opacity:1;transform:scale(1.01)}
+.pano__shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#050b1c 0%,rgba(5,11,28,.96) 26%,rgba(7,16,40,.7) 42%,rgba(8,20,50,.22) 60%,rgba(8,20,50,0) 74%),linear-gradient(0deg,rgba(5,11,28,.85) 0%,rgba(5,11,28,0) 26%)}
+.pano__body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px;padding-top:140px;padding-bottom:30px}
+.pano__tag{font:400 .72rem/1 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:var(--silver);display:flex;align-items:center;gap:14px}
+.pano__tag::before{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+.pano__txt{max-width:520px;display:grid;gap:22px;opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s ease}
+.pano__txt.in{opacity:1;transform:none}
+.pano__txt h2{font:300 clamp(2.8rem,6.4vw,6rem)/.98 var(--serif);letter-spacing:-.025em;color:#fff}
+.pano__txt p{color:#cdd4e3;font-size:1.1rem;max-width:44ch}
+.pano__cta{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.pano__more{font:400 .78rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff;padding-bottom:7px;border-bottom:1px solid rgba(255,255,255,.6);transition:border-color .3s}
+.pano__more:hover{border-color:#fff}
+.pano .sc__seg{border-color:#fff;background:transparent}
+.pano .sc__seg a{background:rgba(255,255,255,.96);color:#0a1a3a}
+.pano .sc__seg a+a{border-left:1px solid rgba(10,26,58,.2)}
+.pano .sc__seg a:hover{background:#dfe5f1}
+.pano .sc__seg small{color:#4f5b78}
+.pano__nav{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;padding-bottom:34px}
+.pano__tabs{display:flex;gap:0;flex:1;max-width:900px}
+.pano__tabs button{flex:1;text-align:left;padding:14px 18px 0 0;color:rgba(255,255,255,.55);font:400 .78rem/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;position:relative;transition:color .3s;min-height:44px}
+.pano__tabs button i{position:absolute;left:0;right:18px;top:0;height:2px;background:rgba(255,255,255,.22);overflow:hidden}
+.pano__tabs button i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.pano__tabs button.on{color:#fff}
+.pano__tabs button.on i::after{animation:panoprog 7.5s linear forwards}
+@keyframes panoprog{to{transform:none}}
+.pano__arrows{display:flex;gap:10px}
+.pano__arrows button{width:46px;height:46px;border:1px solid rgba(255,255,255,.5);border-radius:50%;color:#fff;font-size:1.5rem;line-height:1;transition:background-color .3s,color .3s}
+.pano__arrows button:hover{background:#fff;color:#0a1a3a}
+@media (max-width:900px){
+  .pano{min-height:92svh}
+  .pano__shade{background:linear-gradient(180deg,rgba(5,11,28,.4) 0%,rgba(5,11,28,0) 14%,rgba(5,11,28,0) 30%,rgba(5,11,28,.92) 50%,#050b1c 62%,#050b1c 100%)}
+  .pano__body{justify-content:flex-end;padding-top:0;gap:16px}
+  .pano__tag{display:none}
+  .pano__txt h2{font-size:clamp(2.2rem,10vw,3rem)}
+  .pano__txt p{font-size:1rem}
+  .pano__nav{flex-direction:column;align-items:stretch;gap:16px;padding-bottom:84px}
+  .pano__tabs{overflow-x:auto;scrollbar-width:none;max-width:none}.pano__tabs::-webkit-scrollbar{display:none}
+  .pano__tabs button{flex:none;padding-right:22px}
+  .pano__arrows{display:none}
+  .pano .sc__seg{width:100%}.pano .sc__seg a{flex:1;justify-items:center}
+}
+@media (min-width:901px){.pano__arrows{margin-right:84px}}
