@@ -214,14 +214,14 @@ const pp = $('#pkgPage');
 if (pp) {
   const p = PACKAGES.find(x => x.id === new URLSearchParams(location.search).get('p')) || PACKAGES[2];
   document.title = `${p.name} — Autohotel Balmoral`;
-  const msg = `https://wa.me/${WA}?text=${encodeURIComponent('Hola Balmoral, quisiera reservar el ' + p.name)}`;
+  const go = `reservar.html?service=${encodeURIComponent(p.name)}`;
   pp.innerHTML = `
   <header class="phero" style="min-height:62svh">
     <div class="phero__bg"><img src="${IMG(p.images[0])}" alt="" data-parallax=".1"></div>
     <div class="wrap">
       <div class="crumbs" data-reveal><a href="index.html">Inicio</a><span>/</span><a href="index.html#paquetes">Paquetes</a><span>/</span><span>${p.name}</span></div>
       <h1 class="h-xl split">${p.name}</h1>
-      <div data-reveal data-d=".3s"><a class="btn btn--silver" href="#reservar-paquete" data-magnetic><span>Reserva ahora</span>${ico('arrow')}</a></div>
+      <div data-reveal data-d=".3s"><a class="btn btn--silver" href="${go}" data-magnetic><span>Reserva ahora</span>${ico('arrow')}</a></div>
     </div>
   </header>
   <section class="section light">
@@ -237,14 +237,14 @@ if (pp) {
         <p class="eyebrow">Paquete</p>
         <h3>${p.name}</h3>
         <p class="pk__big">Precio del paquete <b>${Q(p.price)}</b></p>
-        <a class="btn btn--silver btn--block" href="${msg}" target="_blank" rel="noopener"><span>Reserva ahora</span>${ico('wa')}</a>
-        <a class="btn btn--block" href="reservar.html"><span>Reservar una habitación</span></a>
+        <p class="fine">El paquete se agrega como servicio adicional al reservar tu habitación.</p>
+        <a class="btn btn--silver btn--block" href="${go}"><span>Reserva ahora</span>${ico('arrow')}</a>
       </aside>
     </div>
   </section>
   <section class="section silver">
     <div class="wrap"><div class="sec-head"><h2 class="h-lg split">Otros <em>paquetes</em></h2></div>
-      <div class="pk">${PACKAGES.filter(x => x !== p).map(x => `<article class="pk__card" data-tilt data-cursor="Ver"><img src="${IMG(x.img)}" alt="${x.name}" loading="lazy"><i class="pk__shine"></i><div class="pk__body"><div class="pk__price">${Q(x.price)}</div><h3>${x.name}</h3><p>${x.text}</p><a class="link-arrow" href="paquete.html?p=${x.id}">Ver más ${ico('arrow')}</a></div></article>`).join('')}</div></div>
+      <div class="pk pk--2">${PACKAGES.filter(x => x !== p).map(x => `<article class="pk__card" data-tilt data-cursor="Ver"><img src="${IMG(x.img)}" alt="${x.name}" loading="lazy"><i class="pk__shine"></i><div class="pk__body"><div class="pk__price">${Q(x.price)}</div><h3>${x.name}</h3><p>${x.text}</p><a class="link-arrow" href="paquete.html?p=${x.id}">Ver más ${ico('arrow')}</a></div></article>`).join('')}</div></div>
   </section>`;
 }
 
@@ -259,6 +259,7 @@ if (rv) {
   const now = new Date(), todayIso = iso(now);
   const st = { room: ROOMS.find(r => r.name === q.get('room')) || ROOMS[0], plan: q.get('plan') === 'noche' ? 'noche' : '3h', date: (q.get('date') && q.get('date') >= todayIso) ? q.get('date') : '', slot: '', svc: new Set(), y: now.getFullYear(), m: now.getMonth() };
   if (st.date) { const d = new Date(st.date + 'T12:00'); st.y = d.getFullYear(); st.m = d.getMonth(); }
+  const pre = SERVICES.findIndex(x => x[0] === q.get('service')); if (pre >= 0) st.svc.add(pre);
   const planOf = () => TARIFAS.plans.find(p => p.id === st.plan);
 
   rv.innerHTML = `
@@ -273,7 +274,7 @@ if (rv) {
         <div class="cal" id="stCal"></div>
         <div id="stSlots" class="slots-wrap"></div></section>
       <section class="bk__s"><h2 class="h-md">Servicios adicionales</h2>
-        <ul class="svc" id="stSvc">${SERVICES.map((x, i) => `<li><label><input type="checkbox" value="${i}"><span>${x[0]}</span><b>${Q(x[1])}</b></label></li>`).join('')}</ul></section>
+        <ul class="svc" id="stSvc">${SERVICES.map((x, i) => `<li><label><input type="checkbox" value="${i}" ${st.svc.has(i) ? 'checked' : ''}><span>${x[0]}</span><b>${Q(x[1])}</b></label></li>`).join('')}</ul></section>
     </div>
     <aside class="rside" style="top:100px">
       <p class="eyebrow">Resumen de tu reserva</p>
@@ -362,7 +363,9 @@ if (cf) {
 const ready = [];
 const whenReady = fn => document.body.classList.contains('is-ready') ? fn() : ready.push(fn);
 const go = () => { document.body.classList.add('is-ready'); ready.splice(0).forEach(f => f()); };
-if (reduce) go(); else {
+const seenPre = document.documentElement.classList.contains('no-pre');
+try { sessionStorage.setItem('pre', '1'); } catch (e) {}
+if (reduce || seenPre) go(); else {
   let loaded = false;
   const fire = () => { if (loaded) return; loaded = true; setTimeout(go, 1500); };
   addEventListener('load', fire); setTimeout(() => { loaded = false; fire(); }, 4500);
