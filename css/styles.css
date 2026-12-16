@@ -857,3 +857,19 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 .menu-photos--4{grid-template-columns:repeat(4,1fr)}
 @media (max-width:900px){.kits{grid-template-columns:1fr 1fr}.split2{grid-template-columns:1fr}.menu-photos--4{grid-template-columns:1fr 1fr}}
 .nav.force-solid{background:rgba(5,11,28,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+
+
+/* hero: azul marino a la izquierda que se desvanece hacia imágenes con su color original */
+.hero__shade{background:linear-gradient(90deg,#050b1c 0%,rgba(5,11,28,.97) 24%,rgba(7,16,40,.78) 40%,rgba(8,20,50,.34) 56%,rgba(8,20,50,0) 72%)}
+.hero__slide img{filter:none}
+.hero__body{padding-bottom:clamp(90px,12vh,140px)}
+.hero .nav__links a,.hero__meta,.hero__label{text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.nav:not(.is-solid) .nav__links>a,.nav:not(.is-solid) .nav__drop>a,.nav:not(.is-solid) .nav__brand span{text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.hero__scroll{bottom:36px}
+.rside__plans{display:grid;gap:0}
+.rside__plans li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;border-top:1px solid rgba(255,255,255,.16)}
+.rside__plans li:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.rside__plans li>div{display:grid;gap:2px}
+.rside__plans li>div span{color:#d3daea;font-size:.95rem}
+.rside__plans li>div b{font:300 2rem/1 var(--serif);color:#fff}
+.rside .btn--sm{padding:12px 18px;white-space:nowrap}

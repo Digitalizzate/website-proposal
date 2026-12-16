@@ -182,14 +182,8 @@ if (rp) {
       <aside class="rside" id="reservar-hab" data-reveal="left">
         <p class="eyebrow">Reserva</p>
         <h3>Reserva tu habitación</h3>
-        <form id="sideForm" style="display:grid;gap:18px">
-          ${TARIFAS.plans.map((p, i) => `<label class="opt"><input type="radio" name="plan" value="${p.id}" ${i ? '' : 'checked'}><b>${p.name}<span>${Q(p.price)}</span></b><small>${p.desc}</small></label>`).join('')}
-          <div class="two" style="grid-template-columns:1fr">
-            <div class="f"><label class="l">Fecha</label><input type="date" name="date" min="${todayPlus(0)}" value="${todayPlus(0)}" required></div>
-          </div>
-          <button class="btn btn--silver btn--block" type="submit"><span>Continuar con la reserva</span>${ico('arrow')}</button>
-          <p class="fine">${TARIFAS.notice}</p>
-        </form>
+        <p class="fine">Elige el tipo de reserva según tu horario. Todas las habitaciones manejan las mismas tarifas.</p>
+        <ul class="rside__plans">${TARIFAS.plans.map(p => `<li><div><span>${p.name}</span><b>${Q(p.price)}</b></div><a class="btn btn--sm btn--silver" href="producto.html?r=${r.slug}&plan=${p.id}"><span>Reserva ahora</span></a></li>`).join('')}</ul>
       </aside>
     </div>
   </section>
@@ -211,8 +205,6 @@ if (rp) {
     </div>
   </section>`;
 
-  const sf = $('#sideForm');
-  sf.addEventListener('submit', e => { e.preventDefault(); const d = Object.fromEntries(new FormData(sf)); location.href = `producto.html?r=${r.slug}&plan=${d.plan}&date=${d.date}`; });
 }
 
 /* ========== página de paquete ========== */
