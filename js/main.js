@@ -120,7 +120,8 @@ if (rcards) {
     <div class="rc__body">
       <h2><a href="habitacion.html?r=${r.slug}">${r.full}</a></h2>
       <p>${r.short}</p>
-      <ul class="rc__plans">${TARIFAS.plans.map(p => `<li><div><span>${p.name}</span><b>${Q(p.price)}</b></div><a class="btn btn--sm btn--silver" href="producto.html?r=${r.slug}&plan=${p.id}${svcQ}"><span>Reserva ahora</span></a></li>`).join('')}</ul>
+      <a class="btn btn--block rc__more" href="habitacion.html?r=${r.slug}"><span>Ver más</span></a>
+      <div class="rc__book">${TARIFAS.plans.map(p => `<a class="rc__b" href="producto.html?r=${r.slug}&plan=${p.id}${svcQ}"><small>Reservar</small><span>${p.id === 'noche' ? 'Toda la noche' : '3 horas'}</span><b>${Q(p.price)}</b></a>`).join('')}</div>
     </div>
   </article>`).join('');
   /* cada tarjeta recorre sus fotos al pasar el cursor */
@@ -201,7 +202,10 @@ if (rp) {
       <span class="script" data-reveal>Escápate a una experiencia inolvidable</span>
       <h2 class="h-lg split">¿Tienes dudas o quieres <em>reservar</em>?</h2>
       <p data-reveal>En Autohotel Balmoral te brindamos atención discreta, rápida y personalizada. Si deseas reservar una habitación, cotizar un paquete o consultar disponibilidad, envíanos un mensaje y con gusto te atenderemos.</p>
-      <a class="btn btn--silver" href="habitaciones.html" data-magnetic><span>Hacer una reserva</span>${ico('arrow')}</a>
+      <div class="cta-btns" data-reveal>
+        <a class="btn" href="https://wa.me/${WA}?text=${encodeURIComponent('Hola Balmoral, tengo una duda')}" target="_blank" rel="noopener" data-magnetic><span>Tengo alguna duda</span>${ico('wa')}</a>
+        <a class="btn btn--silver" href="habitaciones.html#rcards" data-magnetic><span>Quiero reservar</span>${ico('arrow')}</a>
+      </div>
     </div>
   </section>`;
 
@@ -228,7 +232,7 @@ if (pp) {
         <h2 class="h-lg split" style="margin-bottom:28px">${p.title}</h2>
         ${p.long.map(t => `<p class="lead" style="margin-bottom:20px" data-reveal>${t}</p>`).join('')}
         <h3 class="h-md" style="margin-top:60px" data-reveal>El paquete <em>incluye</em></h3>
-        <ul class="amen">${p.includes.map(a => `<li data-reveal>${ico(a[0])}<span>${a[1]}</span></li>`).join('')}</ul>
+        <ul class="amen amen--check">${p.includes.map(a => `<li data-reveal>${ico('check')}<span>${a[1]}</span></li>`).join('')}</ul>
         <div class="masonry" style="margin-top:60px">${p.images.map((n, i) => `<figure data-reveal data-cursor="Ampliar"><img src="${IMG(n, 1)}" data-full="${IMG(n)}" data-lightbox="pkg" alt="${p.name} — foto ${i + 1}" loading="lazy"></figure>`).join('')}</div>
       </div>
       <aside class="rside" id="reservar-paquete" data-reveal="left">
@@ -439,6 +443,13 @@ if (hs.length) {
     $('.hero__slides').style.transform = `translate(${x * -24}px,${y * -16}px)`;
   });
 }
+
+/* ========== carruseles con efecto Ken Burns ========== */
+$$('[data-kb]').forEach(box => {
+  const im = $$('img', box); if (im.length < 2) return;
+  let k = 0; const go = n => { k = (n + im.length) % im.length; im.forEach((x, j) => x.classList.toggle('on', j === k)); };
+  setInterval(() => go(k + 1), 6500);
+});
 
 /* ========== parallax por scroll ========== */
 const px = $$('[data-parallax]');
