@@ -961,3 +961,23 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
   .about__badge{position:absolute;left:50%;right:auto;top:-52px;bottom:auto;margin:0;transform:translateX(-50%);z-index:3}
   .about{padding-top:30px}
 }
+
+/* botones laterales pegados, sin espacios transparentes */
+.sidebtns{gap:0;background:#0a1a3a;border-radius:10px 0 0 10px;overflow:hidden}
+.sidebtns a{border-radius:0;border-top:1px solid rgba(255,255,255,.14)}
+.sidebtns a:first-child{border-top:0}
+@media (max-width:700px){
+  .sidebtns{gap:0;background:#0a1a3a;border-radius:0}
+  .sidebtns a{border-top:0;border-left:1px solid rgba(255,255,255,.14)}
+  .sidebtns a:first-child{border-left:0}
+}
+/* paquetes en celular: foto de fondo completa, texto compacto abajo sobre degradado fuerte */
+@media (max-width:900px){
+  .pk__card{display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:4/4.3;background:#0a1a3a}
+  .pk__card::before{display:block;background:linear-gradient(180deg,rgba(5,11,28,0) 30%,rgba(5,11,28,.82) 60%,rgba(5,11,28,.97) 100%)}
+  .pk__card>img{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+  .pk__body{padding:20px 22px 22px;gap:8px;background:none}
+  .pk__price{font-size:2rem}
+  .pk__body h3{font-size:1.4rem}
+  .pk__body p{font-size:.92rem}
+}
