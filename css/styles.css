@@ -917,3 +917,15 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 .rc__b:hover{transform:none;box-shadow:none;filter:brightness(.94)}
 .rc__b{transition:filter .3s ease}
 .link-arrow:hover{gap:10px}
+
+/* ===== responsive: barra de contacto inferior en celular, sin solapamientos ===== */
+.notice[hidden]{display:none}
+.rside .btn--sm,.rc .btn--sm{min-height:44px}
+@media (max-width:700px){
+  .sidebtns{top:auto;bottom:0;left:0;right:0;transform:none;grid-auto-flow:column;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);z-index:70;padding-bottom:env(safe-area-inset-bottom)}
+  .sidebtns a,.sidebtns a:hover{width:auto;height:52px;border-radius:0}
+  .sidebtns a span{display:none}
+  .fab{display:none}
+  body{padding-bottom:52px}
+}
+@media (max-width:900px){.btn,.btn--sm{min-height:44px}}
