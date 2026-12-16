@@ -905,3 +905,15 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 .rc__b small{font:400 .6rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#4f5b78}
 .rc__b span{font:400 .95rem/1.2 var(--sans)}
 .rc__b b{font:400 1.4rem/1 var(--serif)}
+
+
+/* botones: el hover solo cambia de color, sin movimiento */
+.btn{transition:color .35s ease,border-color .35s ease,background-color .35s ease}
+.btn::before{transform:none;opacity:0;transition:opacity .35s ease}
+.btn:hover::before{transform:none;opacity:1}
+.btn:hover{transform:none}
+.btn:hover .ico{transform:none}
+.btn .ico{transition:none}
+.rc__b:hover{transform:none;box-shadow:none;filter:brightness(.94)}
+.rc__b{transition:filter .3s ease}
+.link-arrow:hover{gap:10px}

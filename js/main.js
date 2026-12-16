@@ -157,12 +157,6 @@ if (rp) {
       <div class="crumbs" data-reveal><a href="index.html">Inicio</a><span>/</span><a href="habitaciones.html">Habitaciones</a><span>/</span><span>${r.name}</span></div>
       <span class="script" data-reveal data-d=".1s">${r.kicker}</span>
       <h1 class="h-xl split" id="rTitle">${r.name}</h1>
-      <div class="rhero__row">
-        <div style="display:flex;gap:18px;flex-wrap:wrap" data-reveal data-d=".3s">
-          <a class="btn btn--silver" href="#reservar-hab" data-magnetic><span>Reserva ahora</span>${ico('arrow')}</a>
-          <a class="btn" href="#galeria"><span>Ver galería</span></a>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -223,7 +217,6 @@ if (pp) {
     <div class="wrap">
       <div class="crumbs" data-reveal><a href="index.html">Inicio</a><span>/</span><a href="index.html#paquetes">Paquetes</a><span>/</span><span>${p.name}</span></div>
       <h1 class="h-xl split">${p.name}</h1>
-      <div data-reveal data-d=".3s"><a class="btn btn--silver" href="${go}" data-magnetic><span>Reserva ahora</span>${ico('arrow')}</a></div>
     </div>
   </header>
   <section class="section light">
@@ -481,12 +474,6 @@ if (fine && !reduce) {
       c.style.setProperty('--sx', x * 100 + '%'); c.style.setProperty('--sy', y * 100 + '%');
     });
     c.addEventListener('mouseleave', () => c.style.transform = '');
-  });
-  document.addEventListener('mousemove', e => {
-    $$('[data-magnetic]').forEach(m => {
-      const r = m.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, d = Math.hypot(e.clientX - cx, e.clientY - cy);
-      m.style.transform = d < 110 ? `translate(${(e.clientX - cx) * .25}px,${(e.clientY - cy) * .35}px)` : '';
-    });
   });
 }
 
