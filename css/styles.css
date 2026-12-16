@@ -929,3 +929,35 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
   body{padding-bottom:52px}
 }
 @media (max-width:900px){.btn,.btn--sm{min-height:44px}}
+
+/* ===== legibilidad en celular ===== */
+/* paquetes: el texto va sobre un degradado fuerte abajo; en celular, en un panel azul debajo de la foto */
+.pk__card::before{background:linear-gradient(180deg,rgba(5,11,28,0) 28%,rgba(5,11,28,.78) 58%,rgba(5,11,28,.96) 100%)}
+@media (max-width:900px){
+  .pk__card{display:flex;flex-direction:column;align-items:stretch;aspect-ratio:auto;background:linear-gradient(165deg,#12306f 0%,#0a1a3a 70%,#071636 100%)}
+  .pk__card::before,.pk__shine{display:none}
+  .pk__card>img{position:static;width:100%;height:230px;object-fit:cover;z-index:0}
+  .pk__body{transform:none;padding:22px 22px 26px;background:transparent}
+  .pk__price{font-size:2.3rem}
+  .pk__body h3{font-size:1.5rem}
+}
+
+/* hero del inicio en celular: foto arriba, texto más pequeño dentro de la capa azul marino */
+@media (max-width:700px){
+  .hero__shade{background:linear-gradient(180deg,rgba(5,11,28,.45) 0%,rgba(5,11,28,0) 14%,rgba(5,11,28,0) 26%,rgba(5,11,28,.9) 44%,#050b1c 56%,#050b1c 100%)}
+  .hero__body{padding-bottom:84px;gap:18px}
+  .hero__body .eyebrow{font-size:.62rem;letter-spacing:.2em;gap:10px}
+  .hero__body .eyebrow::before{width:20px}
+  .hero h1.hero-title{font-size:clamp(1.9rem,8.2vw,2.35rem);line-height:1.08;max-width:none}
+  .hero__body .script{font-size:1.45rem}
+  .hero__cta{gap:10px}
+  .hero__cta .btn{padding:14px 22px;font-size:.7rem}
+}
+
+/* sello "Autohotel Balmoral · Guatemala": centrado y con aire en celular */
+@media (max-width:900px){
+  .about__media .b{display:none}
+  .about__media{display:grid;justify-items:center}
+  .about__media .a{width:100%}
+  .about__badge{position:relative;left:auto;top:auto;bottom:auto;margin:-66px 0 64px;z-index:2}
+}
