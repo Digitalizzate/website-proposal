@@ -32,6 +32,9 @@ function wireBooking(form) {
 }
 $$('form[data-booking]').forEach(f => { f.innerHTML = bookingFields(f.dataset.room); wireBooking(f); });
 
+/* enlaces con # (solo despliegan su menú) no navegan */
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#"]'); if (a) e.preventDefault(); });
+
 /* ========== nav / footer dinámicos ========== */
 const mega = $('#navMega');
 if (mega) mega.innerHTML = ROOMS.map(r => `<a href="habitacion.html?r=${r.slug}"><img src="${IMG(r.cover, 1)}" alt="" loading="lazy" width="64" height="64"><span><b>${r.name}</b><small>${r.kicker}</small></span></a>`).join('');
