@@ -1020,3 +1020,12 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
   .sc__list button::before{display:none}
   .sc__seg{width:100%}.sc__seg a{flex:1;justify-items:center;padding:12px 10px}
 }
+
+/* contacto: hero con imagen propia (flat lay azul marino y plata) */
+.phero--flat::after{background:linear-gradient(90deg,rgba(5,16,48,.55) 0%,rgba(5,16,48,0) 55%)}
+.phero__bg--flat{inset:0}
+.phero__bg--flat img{object-position:right center}
+@media (max-width:700px){.phero--flat::after{background:linear-gradient(180deg,rgba(5,16,48,.35),rgba(5,16,48,.1))}.phero__bg--flat img{object-position:70% center}}
+.phero--flat{min-height:min(56.25vw,84svh);padding-bottom:clamp(40px,6vw,90px)}
+.phero--flat .script{color:#dfe5f1}
+@media (max-width:700px){.phero--flat{min-height:78svh}}
