@@ -26,7 +26,8 @@ function bookingFields(preRoom) {
 function wireBooking(form) {
   form.addEventListener('submit', e => {
     e.preventDefault();
-    location.href = 'reservar.html?' + new URLSearchParams(Object.fromEntries(new FormData(form))).toString();
+    const d = Object.fromEntries(new FormData(form)), r = ROOMS.find(x => x.name === d.room) || ROOMS[0];
+    location.href = `producto.html?r=${r.slug}&plan=${d.plan}&date=${d.date}`;
   });
 }
 $$('form[data-booking]').forEach(f => { f.innerHTML = bookingFields(f.dataset.room); wireBooking(f); });
@@ -34,9 +35,12 @@ $$('form[data-booking]').forEach(f => { f.innerHTML = bookingFields(f.dataset.ro
 /* ========== nav / footer dinámicos ========== */
 const mega = $('#navMega');
 if (mega) mega.innerHTML = ROOMS.map(r => `<a href="habitacion.html?r=${r.slug}"><img src="${IMG(r.cover, 1)}" alt="" loading="lazy" width="64" height="64"><span><b>${r.name}</b><small>${r.kicker}</small></span></a>`).join('');
+const navPk = $('#navPk');
+if (navPk) navPk.innerHTML = PACKAGES.map(p => `<a href="paquete.html?p=${p.id}"><img src="${IMG(p.img, 1)}" alt="" loading="lazy" width="64" height="64"><span><b>${p.name}</b><small>Q${p.price}</small></span></a>`).join('');
 const foot = $('#footRooms');
 if (foot) foot.innerHTML = ROOMS.map(r => `<li><a href="habitacion.html?r=${r.slug}">${r.name}</a></li>`).join('');
 const navEl = $('#nav');
+if (navEl && $('#productPage')) navEl.classList.add('force-solid');
 if (navEl) {
   const pg = navEl.dataset.page;
   $$('[data-nav]', navEl).forEach(a => a.dataset.nav === pg && a.classList.add('is-on'));
@@ -66,7 +70,7 @@ if (burger) {
 $$('[data-reserve]').forEach(b => b.addEventListener('click', e => {
   e.preventDefault();
   const inline = $('#reservar');
-  if (inline) inline.scrollIntoView({ behavior: 'smooth', block: 'center' }); else location.href = 'reservar.html';
+  if (inline) inline.scrollIntoView({ behavior: 'smooth', block: 'center' }); else location.href = 'habitaciones.html';
 }));
 
 /* ========== render: home ========== */
@@ -105,6 +109,8 @@ if (gal) {
 /* ========== render: listado ========== */
 const rcards = $('#rcards');
 if (rcards) {
+  const svc0 = new URLSearchParams(location.search).get('service'), svcQ = svc0 ? '&service=' + encodeURIComponent(svc0) : '';
+  const bn = $('#svcBanner'); if (bn && svc0) { bn.hidden = false; bn.innerHTML = `${ico('check')}<span>Elige tu habitación y tu horario para agregar <b>${svc0}</b> como servicio adicional.</span>`; }
   rcards.innerHTML = ROOMS.map((r, i) => `
   <article class="rc" style="--mood:${r.mood};--d:${(i % 3) * .1}s" data-reveal>
     <a class="rc__media" href="habitacion.html?r=${r.slug}" data-cursor="Ver" aria-label="${r.full}">
@@ -114,7 +120,7 @@ if (rcards) {
     <div class="rc__body">
       <h2><a href="habitacion.html?r=${r.slug}">${r.full}</a></h2>
       <p>${r.short}</p>
-      <ul class="rc__plans">${TARIFAS.plans.map(p => `<li><div><span>${p.name}</span><b>${Q(p.price)}</b></div><a class="btn btn--sm btn--silver" href="reservar.html?room=${encodeURIComponent(r.name)}&plan=${p.id}"><span>Reserva ahora</span></a></li>`).join('')}</ul>
+      <ul class="rc__plans">${TARIFAS.plans.map(p => `<li><div><span>${p.name}</span><b>${Q(p.price)}</b></div><a class="btn btn--sm btn--silver" href="producto.html?r=${r.slug}&plan=${p.id}${svcQ}"><span>Reserva ahora</span></a></li>`).join('')}</ul>
     </div>
   </article>`).join('');
   /* cada tarjeta recorre sus fotos al pasar el cursor */
@@ -201,12 +207,12 @@ if (rp) {
       <span class="script" data-reveal>Escápate a una experiencia inolvidable</span>
       <h2 class="h-lg split">¿Tienes dudas o quieres <em>reservar</em>?</h2>
       <p data-reveal>En Autohotel Balmoral te brindamos atención discreta, rápida y personalizada. Si deseas reservar una habitación, cotizar un paquete o consultar disponibilidad, envíanos un mensaje y con gusto te atenderemos.</p>
-      <a class="btn btn--silver" href="reservar.html?room=${encodeURIComponent(r.name)}" data-magnetic><span>Hacer una reserva</span>${ico('arrow')}</a>
+      <a class="btn btn--silver" href="habitaciones.html" data-magnetic><span>Hacer una reserva</span>${ico('arrow')}</a>
     </div>
   </section>`;
 
   const sf = $('#sideForm');
-  sf.addEventListener('submit', e => { e.preventDefault(); const d = Object.fromEntries(new FormData(sf)); d.room = r.name; location.href = 'reservar.html?' + new URLSearchParams(d).toString(); });
+  sf.addEventListener('submit', e => { e.preventDefault(); const d = Object.fromEntries(new FormData(sf)); location.href = `producto.html?r=${r.slug}&plan=${d.plan}&date=${d.date}`; });
 }
 
 /* ========== página de paquete ========== */
@@ -214,7 +220,7 @@ const pp = $('#pkgPage');
 if (pp) {
   const p = PACKAGES.find(x => x.id === new URLSearchParams(location.search).get('p')) || PACKAGES[2];
   document.title = `${p.name} — Autohotel Balmoral`;
-  const go = `reservar.html?service=${encodeURIComponent(p.name)}`;
+  const go = `habitaciones.html?service=${encodeURIComponent(p.name)}`;
   pp.innerHTML = `
   <header class="phero" style="min-height:62svh">
     <div class="phero__bg"><img src="${IMG(p.images[0])}" alt="" data-parallax=".1"></div>
@@ -248,43 +254,58 @@ if (pp) {
   </section>`;
 }
 
-/* ========== página de reserva (misma estructura que el plugin de reservas) ========== */
-const rv = $('#reservaPage');
-if (rv) {
+/* ========== plantilla de producto de reserva (WooCommerce + Elementor Pro) ========== */
+const pg = $('#productPage');
+if (pg) {
   const q = new URLSearchParams(location.search);
-  const SERVICES = [['Kit Caliente', 165], ['Kit Juguetes En La Oscuridad', 50], ['Kit Te Lo Advertí', 70], ['Kit Tírame La Soga', 45], ['Paquete Aniversario', 300], ['Paquete Cumpleaños', 300], ['Paquete Romántico', 300]];
-  const FEE = 100, MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+  const room = ROOMS.find(r => r.slug === q.get('r')) || ROOMS[0];
+  const plan = TARIFAS.plans.find(p => p.id === q.get('plan')) || TARIFAS.plans[0];
+  const other = TARIFAS.plans.find(p => p !== plan);
+  const FEE = ONLINE_FEE, MONTHS = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
   const pad = n => String(n).padStart(2, '0');
   const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const now = new Date(), todayIso = iso(now);
-  const st = { room: ROOMS.find(r => r.name === q.get('room')) || ROOMS[0], plan: q.get('plan') === 'noche' ? 'noche' : '3h', date: (q.get('date') && q.get('date') >= todayIso) ? q.get('date') : '', slot: '', svc: new Set(), y: now.getFullYear(), m: now.getMonth() };
+  const st = { date: (q.get('date') && q.get('date') >= todayIso) ? q.get('date') : '', slot: '', svc: new Set(), y: now.getFullYear(), m: now.getMonth() };
   if (st.date) { const d = new Date(st.date + 'T12:00'); st.y = d.getFullYear(); st.m = d.getMonth(); }
   const pre = SERVICES.findIndex(x => x[0] === q.get('service')); if (pre >= 0) st.svc.add(pre);
-  const planOf = () => TARIFAS.plans.find(p => p.id === st.plan);
+  const title = room.name + (plan.id === 'noche' ? ' nocturna' : '');
+  document.title = `${title} — Autohotel Balmoral`;
+  const imgs = room.images;
 
-  rv.innerHTML = `
-  <div class="wrap rlayout">
-    <div class="bk">
-      <section class="bk__s"><h2 class="h-md">Elige tu habitación</h2>
-        <div class="pick" id="stRoom">${ROOMS.map(r => `<label class="pick__i" style="--mood:${r.mood}"><input type="radio" name="room" value="${r.name}" ${r === st.room ? 'checked' : ''}><img src="${IMG(r.cover, 1)}" alt="" loading="lazy"><b>${r.name}</b></label>`).join('')}</div></section>
-      <section class="bk__s"><h2 class="h-md">Elige el tipo de reserva</h2>
-        <div class="plans" id="stPlan">${TARIFAS.plans.map(p => `<label class="opt opt--light"><input type="radio" name="plan" value="${p.id}" ${p.id === st.plan ? 'checked' : ''}><b>${p.name}<span>${Q(p.price)}</span></b><small>${p.desc}</small></label>`).join('')}</div></section>
-      <section class="bk__s"><h2 class="h-md">Fecha</h2>
-        <div class="legend"><span><i class="lg lg--on"></i>Fechas disponibles</span><span><i class="lg lg--off"></i>Fechas no disponibles</span></div>
-        <div class="cal" id="stCal"></div>
-        <div id="stSlots" class="slots-wrap"></div></section>
-      <section class="bk__s"><h2 class="h-md">Servicios adicionales</h2>
-        <ul class="svc" id="stSvc">${SERVICES.map((x, i) => `<li><label><input type="checkbox" value="${i}" ${st.svc.has(i) ? 'checked' : ''}><span>${x[0]}</span><b>${Q(x[1])}</b></label></li>`).join('')}</ul></section>
+  pg.innerHTML = `
+  <div class="wrap">
+    <div class="crumbs crumbs--dark"><a href="index.html">Inicio</a><span>/</span><a href="habitaciones.html">Habitaciones</a><span>/</span><span>${title}</span></div>
+    <div class="prod">
+      <div class="prod__gal">
+        <a class="prod__main" id="pMain" href="${IMG(imgs[0])}" data-lightbox="prod" data-cursor="Ampliar"><img src="${IMG(imgs[0])}" alt="${title}" data-full="${IMG(imgs[0])}"></a>
+        <div class="prod__thumbs">${imgs.map((n, i) => `<button type="button" class="${i ? '' : 'on'}" data-i="${i}" aria-label="Foto ${i + 1}"><img src="${IMG(n, 1)}" alt="" loading="lazy"></button>`).join('')}</div>
+      </div>
+      <div class="prod__info">
+        <span class="prod__badge">${plan.name}</span>
+        <h1 class="h-lg prod__title">${title}</h1>
+        <p class="lead">${room.prodShort || room.short}</p>
+        <p class="prod__price"><b>${Q(plan.price)}</b><small>${plan.id === 'noche' ? '20:00 a 08:00' : 'por 3 horas'}</small></p>
+        <p class="prod__other">También disponible: <a href="producto.html?r=${room.slug}&plan=${other.id}">${other.name} · ${Q(other.price)}</a></p>
+
+        <section class="bk__s"><h2 class="h-md">Elige tu fecha</h2>
+          <div class="legend"><span><i class="lg lg--on"></i>Fechas disponibles</span><span><i class="lg lg--off"></i>Fechas no disponibles</span></div>
+          <div class="cal" id="stCal"></div>
+          <div id="stSlots" class="slots-wrap"></div></section>
+        <section class="bk__s"><h2 class="h-md">Servicios adicionales</h2>
+          <ul class="svc" id="stSvc">${SERVICES.map((x, i) => `<li><label><input type="checkbox" value="${i}" ${st.svc.has(i) ? 'checked' : ''}><span>${x[0]}</span><b>${Q(x[1])}</b></label></li>`).join('')}</ul>
+          <p class="prod__qty">Cantidad: <b>1</b></p></section>
+        <div class="prod__cost" id="stSum"></div>
+      </div>
     </div>
-    <aside class="rside" style="top:100px">
-      <p class="eyebrow">Resumen de tu reserva</p>
-      <div id="stSum" style="display:grid;gap:16px"></div>
-    </aside>
+    <div class="tabs">
+      <div class="tabs__nav" role="tablist"><button role="tab" class="on" data-t="d">Descripción</button><button role="tab" data-t="v">Valoraciones (0)</button></div>
+      <div class="tabs__p on" data-p="d"><p>${room.tab}</p><ul class="amen">${room.amenities.map(a => `<li>${ico(a[0])}<span>${a[1]}</span></li>`).join('')}</ul></div>
+      <div class="tabs__p" data-p="v"><p class="mute">Aún no hay valoraciones.</p></div>
+    </div>
   </div>`;
 
   const renderCal = () => {
-    const first = new Date(st.y, st.m, 1), off = (first.getDay() + 6) % 7, start = new Date(st.y, st.m, 1 - off);
-    const cells = [];
+    const first = new Date(st.y, st.m, 1), off = (first.getDay() + 6) % 7, start = new Date(st.y, st.m, 1 - off), cells = [];
     for (let i = 0; i < 42; i++) { const d = new Date(start); d.setDate(start.getDate() + i); cells.push(d); }
     const canPrev = st.y > now.getFullYear() || st.m > now.getMonth();
     $('#stCal').innerHTML = `
@@ -297,51 +318,50 @@ if (rv) {
   const renderSlots = () => {
     const box = $('#stSlots');
     if (!st.date) { box.innerHTML = '<p class="mute">Elige una fecha para ver los horarios disponibles.</p>'; return; }
-    if (st.plan === 'noche') { st.slot = '20:00 - 08:00'; box.innerHTML = `<h3 class="bk__h">Horario</h3><div class="slots"><button type="button" class="slot sel" data-s="20:00 - 08:00">20:00 - 08:00</button></div>`; return; }
+    if (plan.id === 'noche') { st.slot = '20:00 - 08:00'; box.innerHTML = `<h3 class="bk__h">Horario</h3><div class="slots"><button type="button" class="slot sel" data-s="20:00 - 08:00">20:00 - 08:00</button></div>`; return; }
     const hrs = []; for (let h = 6; h <= 20; h++) hrs.push(h);
     box.innerHTML = `<h3 class="bk__h">Elige tu horario de 3 horas</h3><div class="slots">${hrs.map(h => { const lab = `${pad(h)}:00 - ${pad(h + 3)}:00`, off = st.date === todayIso && h <= now.getHours(); return `<button type="button" class="slot${lab === st.slot ? ' sel' : ''}" data-s="${lab}" ${off ? 'disabled' : ''}>${lab}</button>`; }).join('')}</div>`;
   };
   const renderSum = () => {
-    const pl = planOf(), svc = [...st.svc].map(i => SERVICES[i]), svcTotal = svc.reduce((a, x) => a + x[1], 0), total = pl.price + svcTotal + FEE, ready = st.date && st.slot;
+    const svc = [...st.svc].map(i => SERVICES[i]), svcTotal = svc.reduce((a, x) => a + x[1], 0), total = plan.price + svcTotal + FEE, ready = st.date && st.slot;
     $('#stSum').innerHTML = `
-      <img class="sum__img" src="${IMG(st.room.cover, 1)}" alt="">
-      <h3>${st.room.full}</h3>
+      <p class="eyebrow">Resumen de tu reserva</p>
       <ul class="sum">
-        <li><span>Tipo de reserva</span><b>${pl.name}</b></li>
         <li><span>Fecha</span><b>${st.date ? fmtDate(st.date) : 'Por elegir'}</b></li>
         <li><span>Horario</span><b>${st.slot || 'Por elegir'}</b></li>
-        ${svc.length ? `<li><span>Servicios</span><b>${svc.map(x => x[0]).join(', ')}</b></li>` : ''}
-      </ul>
-      <ul class="sum sum--cost">
         <li><span>Coste del servicio</span><b>${Q(svcTotal)}</b></li>
-        <li><span>Coste base</span><b>${Q(pl.price)}</b></li>
+        <li><span>Coste base</span><b>${Q(plan.price)}</b></li>
         <li><span>Cuota por reserva en línea</span><b>${Q(FEE)}</b></li>
         <li class="tot"><span>Total</span><b>${Q(total)}</b></li>
       </ul>
       <button class="btn btn--silver btn--block" id="rvGo" type="button" ${ready ? '' : 'disabled'}><span>Reserva ahora</span>${ico('arrow')}</button>
       ${ready ? '' : '<p class="fine">Elige fecha y horario para continuar.</p>'}`;
     $('#rvGo').addEventListener('click', () => {
-      const t = ['Hola Balmoral, quisiera reservar:', `• Habitación: ${st.room.full}`, `• Tipo de reserva: ${pl.name}`, `• Fecha: ${fmtDate(st.date)}`, `• Horario: ${st.slot}`];
+      const t = ['Hola Balmoral, quisiera reservar:', `• ${title} (${plan.name})`, `• Fecha: ${fmtDate(st.date)}`, `• Horario: ${st.slot}`];
       if (svc.length) t.push(`• Servicios adicionales: ${svc.map(x => `${x[0]} (${Q(x[1])})`).join(', ')}`);
-      t.push(`• Coste base: ${Q(pl.price)}`, `• Cuota por reserva en línea: ${Q(FEE)}`, `• Total: ${Q(total)}`);
+      t.push(`• Coste base: ${Q(plan.price)}`, `• Cuota por reserva en línea: ${Q(FEE)}`, `• Total: ${Q(total)}`);
       window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t.join('\n'))}`, '_blank', 'noopener');
     });
   };
-  const all = () => { renderCal(); renderSlots(); renderSum(); };
-  rv.addEventListener('change', e => {
-    if (e.target.name === 'room') st.room = ROOMS.find(r => r.name === e.target.value);
-    if (e.target.name === 'plan') { st.plan = e.target.value; st.slot = ''; renderSlots(); }
+  pg.addEventListener('change', e => {
     if (e.target.id === 'calM') { st.m = +e.target.value; renderCal(); return; }
-    if (e.target.closest('#stSvc')) { e.target.checked ? st.svc.add(+e.target.value) : st.svc.delete(+e.target.value); }
-    renderSum();
+    if (e.target.closest('#stSvc')) { e.target.checked ? st.svc.add(+e.target.value) : st.svc.delete(+e.target.value); renderSum(); }
   });
-  rv.addEventListener('click', e => {
-    const nav = e.target.closest('[data-nav]'), day = e.target.closest('.cal__d.on'), slot = e.target.closest('.slot:not([disabled])');
+  pg.addEventListener('click', e => {
+    const nav = e.target.closest('[data-nav]'), day = e.target.closest('.cal__d.on'), slot = e.target.closest('.slot:not([disabled])'), th = e.target.closest('.prod__thumbs button'), tb = e.target.closest('.tabs__nav button');
     if (nav) { st.m += +nav.dataset.nav; if (st.m < 0) { st.m = 11; st.y--; } if (st.m > 11) { st.m = 0; st.y++; } renderCal(); }
     if (day) { st.date = day.dataset.d; const d = new Date(st.date + 'T12:00'); st.y = d.getFullYear(); st.m = d.getMonth(); if (st.date === todayIso) st.slot = ''; renderCal(); renderSlots(); renderSum(); }
     if (slot) { st.slot = slot.dataset.s; renderSlots(); renderSum(); }
+    if (th) { const i = +th.dataset.i, m = $('#pMain'); $$('.prod__thumbs button').forEach(x => x.classList.toggle('on', x === th)); $('img', m).src = IMG(imgs[i]); $('img', m).dataset.full = IMG(imgs[i]); m.href = IMG(imgs[i]); }
+    if (tb) { $$('.tabs__nav button').forEach(x => x.classList.toggle('on', x === tb)); $$('.tabs__p').forEach(x => x.classList.toggle('on', x.dataset.p === tb.dataset.t)); }
   });
-  all();
+  renderCal(); renderSlots(); renderSum();
+}
+
+/* ========== menú ========== */
+const mp = $('#menuList');
+if (mp) {
+  mp.innerHTML = MENU.map(c => `<section class="mn" data-reveal><h2 class="h-md mn__cat">${c.cat}</h2><ul>${c.items.map(i => `<li><span class="mn__n"><b>${i.name}</b>${i.note ? `<small>${i.note}</small>` : ''}</span><i class="mn__dots"></i><span class="mn__p">${i.price}</span></li>`).join('')}</ul></section>`).join('');
 }
 
 /* ========== contacto ========== */
