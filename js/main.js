@@ -114,9 +114,10 @@ if (pk) {
 const gal = $('#gal');
 if (gal) {
   const pics = ['jacuzzi-5', 'techo-3', 'pole-1', 'redonda-5', 'sillon-2', 'paquete-romantico', 'mini-2', 'redonda-6', 'techo-6', 'pole-5', 'jacuzzi-2', 'sillon-5'];
-  gal.innerHTML = `<div class="gal__track">${pics.map(n => `<figure data-cursor="Ampliar"><img src="${IMG(n, 1)}" data-full="${IMG(n)}" data-lightbox="gal" alt="Galería Balmoral" loading="lazy" draggable="false"></figure>`).join('')}</div>`;
+  const fig = (n, clone) => `<figure data-cursor="Ampliar"${clone ? ' aria-hidden="true"' : ''}><img src="${IMG(n, 1)}" data-full="${IMG(n)}" ${clone ? 'data-clone' : 'data-lightbox="gal"'} alt="${clone ? '' : 'Galería Balmoral'}" loading="lazy" draggable="false"></figure>`;
+  gal.innerHTML = `<div class="gal__track">${pics.map(n => fig(n)).join('')}${pics.map(n => fig(n, 1)).join('')}</div>`;
+  gal.addEventListener('click', e => { const c = e.target.closest('[data-clone]'); if (c) { const o = $$('[data-lightbox="gal"]').find(x => x.dataset.full === c.dataset.full); if (o) o.click(); } });
 }
-
 /* ========== render: listado ========== */
 const rrows = $('#rrows');
 if (rrows) {
@@ -417,21 +418,6 @@ if (fine && !reduce) {
       cur.classList.toggle('is-link', !!e.target.closest('a,button,input,select,textarea,summary,label'));
     });
   }
-}
-
-/* ========== galería arrastrable ========== */
-if (gal) {
-  const track = $('.gal__track', gal), bar = $('#galBar');
-  let x = 0, v = 0, down = false, sx = 0, sxo = 0, moved = 0, raf;
-  const max = () => Math.min(0, innerWidth - track.scrollWidth);
-  const paint = () => { track.style.transform = `translate3d(${x}px,0,0)`; if (bar) bar.style.left = (x / (max() || -1)) * 80 + '%'; };
-  const inertia = () => { if (down) return; x = Math.max(max(), Math.min(0, x + v)); v *= .94; paint(); if (Math.abs(v) > .3 && x > max() && x < 0) raf = requestAnimationFrame(inertia); };
-  gal.addEventListener('pointerdown', e => { down = true; sx = e.clientX; sxo = x; moved = 0; v = 0; cancelAnimationFrame(raf); });
-  addEventListener('pointermove', e => { if (!down) return; const nx = sxo + e.clientX - sx; v = nx - x; moved = Math.abs(e.clientX - sx); x = Math.max(max() - 60, Math.min(60, nx)); paint(); });
-  addEventListener('pointerup', () => { if (!down) return; down = false; x = Math.max(max(), Math.min(0, x)); paint(); raf = requestAnimationFrame(inertia); });
-  gal.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); x = Math.max(max(), Math.min(0, x - e.deltaX)); paint(); } }, { passive: false });
-  gal.addEventListener('click', e => { if (moved > 6) { e.stopPropagation(); e.preventDefault(); } }, true);
-  paint();
 }
 
 /* ========== lightbox ========== */

@@ -669,3 +669,11 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 .sum{display:grid;gap:0}.sum li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.95rem}
 .sum li b{font-weight:400;text-align:right;color:#fff}
 @media(max-width:700px){.pick{grid-template-columns:1fr 1fr}.plans,.two2{grid-template-columns:1fr}}
+
+/* galería: carrusel automático continuo */
+.gal{cursor:default;overflow:hidden}
+.gal__track{display:flex;gap:0;width:max-content;padding-inline:0;will-change:transform;animation:galrun 70s linear infinite}
+.gal figure,.gal figure:nth-child(even){margin:0 16px 0 0;cursor:zoom-in}
+.gal:hover .gal__track{animation-play-state:paused}
+@keyframes galrun{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.gal{overflow-x:auto}.gal__track{animation:none}}
