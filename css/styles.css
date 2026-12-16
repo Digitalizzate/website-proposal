@@ -1152,3 +1152,27 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 
 /* encabezados: misma estructura (migas, título, descripción corta) */
 .phero__lead,.rhero__body .phero__lead{color:#dfe5f1;max-width:46ch;font-size:1.12rem}
+
+/* ===== responsive: fichas de habitación, lista "incluye" y contacto ===== */
+@media (max-width:900px){
+  /* capa oscura más fuerte: la foto arriba y el texto sobre azul marino */
+  .rhero{min-height:76svh}
+  .rhero::after{background:linear-gradient(180deg,rgba(5,11,28,.5) 0%,rgba(5,11,28,.1) 16%,rgba(5,11,28,.2) 30%,rgba(5,11,28,.88) 52%,#050b1c 66%,#050b1c 100%)}
+  .rhero__body{padding-bottom:70px;gap:10px}
+  .rhero__body .crumbs{font-size:.56rem;letter-spacing:.2em;gap:8px}
+  .rhero__body .h-xl{font-size:1.7rem;line-height:1.1}
+  .rhero__body .phero__lead{font-size:.86rem;line-height:1.5;max-width:none}
+  .rhero__body>*{max-width:none}
+  /* "Nuestra habitación incluye": icono arriba, texto abajo, 2 columnas */
+  .amen{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .amen li{flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;gap:10px;padding:18px 10px;font-size:.88rem;line-height:1.3}
+  .amen li span{text-wrap:balance}
+  .amen .ico{width:26px;height:26px}
+}
+/* contacto: la foto con más azul a la izquierda (objetos hacia la derecha) */
+@media (max-width:900px){.phero__bg--flat img{object-position:14% center}}
+@media (max-width:900px){
+  .phero .wrap h1.h-xl,.phero .wrap .h-xl{font-size:clamp(2rem,9.5vw,2.7rem);line-height:1.05}
+  .phero__bg--flat img{object-position:78% center}
+}
+@media (max-width:900px){.phero--flat::after{background:linear-gradient(90deg,rgba(5,16,48,.78) 0%,rgba(5,16,48,.4) 52%,rgba(5,16,48,0) 85%)}}
