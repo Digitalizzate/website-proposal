@@ -35,3 +35,7 @@ Segunda dirección de diseño, totalmente distinta: fondo claro, color plano, ti
 y cada habitación como una tarjeta-llave que inunda la página con su color. Comparte las fotos (`assets/img`)
 y los datos (`js/rooms.js`) con la propuesta 1. Páginas: `v2/index.html`, `v2/habitaciones.html`,
 `v2/habitacion.html?r=<slug>`, `v2/contacto.html`.
+
+## Propuesta 3 — "Noche" (`/v3/`)
+Dirección cinematográfica: negro cálido, plata, fotografía a pantalla completa, Bodoni Moda + Jost.
+Las habitaciones son escenas que se apilan al hacer scroll y cada una aporta su luz de color.
