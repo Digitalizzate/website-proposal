@@ -677,3 +677,4 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 .gal:hover .gal__track{animation-play-state:paused}
 @keyframes galrun{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.gal{overflow-x:auto}.gal__track{animation:none}}
+.hero h1.hero-title{max-width:17ch;font-size:clamp(2.6rem,5.6vw,5.6rem)}
