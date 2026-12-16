@@ -352,7 +352,7 @@ if (pg) {
     </div>
     <div class="tabs">
       <div class="tabs__nav" role="tablist"><button role="tab" class="on" data-t="d">Descripción</button><button role="tab" data-t="v">Valoraciones (0)</button></div>
-      <div class="tabs__p on" data-p="d"><p>${room.tab}</p><ul class="amen">${room.amenities.map(a => `<li>${ico(a[0])}<span>${a[1]}</span></li>`).join('')}</ul></div>
+      <div class="tabs__p on" data-p="d"><p>${room.tab}</p></div>
       <div class="tabs__p" data-p="v"><p class="mute">Aún no hay valoraciones.</p></div>
     </div>
   </div>`;
