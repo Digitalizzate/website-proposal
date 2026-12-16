@@ -981,3 +981,42 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
   .pk__body h3{font-size:1.4rem}
   .pk__body p{font-size:.92rem}
 }
+
+
+/* ===== propuesta B: escaparate elegante de habitaciones ===== */
+.showcase{display:grid;grid-template-columns:minmax(220px,.42fr) 1fr;gap:clamp(30px,5vw,90px);align-items:start}
+.sc__list{display:grid;gap:0;border-top:1px solid rgba(10,26,58,.16);position:sticky;top:110px}
+.sc__list li{border-bottom:1px solid rgba(10,26,58,.16)}
+.sc__list button{position:relative;width:100%;text-align:left;padding:22px 0 22px 28px;font:300 clamp(1.7rem,2.8vw,2.5rem)/1.1 var(--serif);color:#8a93a8;transition:color .35s,padding .35s var(--ease)}
+.sc__list button::before{content:"";position:absolute;left:0;top:50%;width:0;height:1px;background:#0a1a3a;transition:width .4s var(--ease)}
+.sc__list button:hover,.sc__list button.on{color:#0a1a3a}
+.sc__list button.on{padding-left:46px}
+.sc__list button.on::before{width:30px}
+.sc__stage{display:grid;gap:26px}
+.sc__img{position:relative;aspect-ratio:16/11;border-radius:4px;overflow:hidden;box-shadow:0 30px 70px rgba(10,26,58,.22)}
+.sc__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 7s ease-out}
+.sc__img img.on{opacity:1;transform:scale(1)}
+.sc__info{display:grid;gap:14px;opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease}
+.sc__info.in{opacity:1;transform:none}
+.sc__info h3{font:400 clamp(1.8rem,2.6vw,2.4rem)/1.1 var(--serif);color:#0a1a3a}
+.sc__info p{color:#2c3857;max-width:56ch}
+.sc__cta{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.sc__more{font:400 .78rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#0a1a3a;padding-bottom:7px;border-bottom:1px solid #0a1a3a;transition:color .3s,border-color .3s}
+.sc__more:hover{color:#16356f;border-color:#16356f}
+.sc__seg{display:inline-flex;border:1px solid #0a1a3a;border-radius:100px;overflow:hidden}
+.sc__seg a{display:grid;grid-template-columns:auto auto;grid-template-areas:"s s" "n p";column-gap:12px;align-items:baseline;padding:11px 24px;background:#0a1a3a;color:#fff;transition:background-color .3s}
+.sc__seg a+a{border-left:1px solid rgba(255,255,255,.25)}
+.sc__seg a:hover{background:#16356f}
+.sc__seg small{grid-area:s;font:400 .58rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#aeb8cf}
+.sc__seg span{grid-area:n;font:400 .92rem/1.2 var(--sans)}
+.sc__seg b{grid-area:p;font:400 1.3rem/1 var(--serif)}
+@media (max-width:900px){
+  .showcase{grid-template-columns:1fr}
+  .sc__list{position:static;display:flex;overflow-x:auto;border-top:0;gap:8px;padding-bottom:6px;scrollbar-width:none}
+  .sc__list::-webkit-scrollbar{display:none}
+  .sc__list li{border:0;flex:none}
+  .sc__list button{padding:11px 20px;border:1px solid rgba(10,26,58,.2);border-radius:100px;font:400 .95rem/1 var(--sans);color:#2c3857;white-space:nowrap;min-height:44px}
+  .sc__list button.on{padding-left:20px;background:#0a1a3a;color:#fff;border-color:#0a1a3a}
+  .sc__list button::before{display:none}
+  .sc__seg{width:100%}.sc__seg a{flex:1;justify-items:center;padding:12px 10px}
+}

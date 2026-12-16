@@ -132,6 +132,34 @@ if (rcards) {
     card.addEventListener('mouseleave', () => { clearInterval(t); go(0); });
   });
 }
+/* ========== propuesta B: escaparate de habitaciones ========== */
+const sc = $('#showcase');
+if (sc) {
+  sc.innerHTML = `
+  <ul class="sc__list" role="tablist" aria-label="Habitaciones">${ROOMS.map((r, i) => `<li><button type="button" role="tab" class="${i ? '' : 'on'}" data-i="${i}">${r.name}</button></li>`).join('')}</ul>
+  <div class="sc__stage">
+    <div class="sc__img">${ROOMS.map((r, i) => `<img src="${IMG(r.hero)}" alt="${r.name}" class="${i ? '' : 'on'}" ${i ? 'loading="lazy"' : ''}>`).join('')}</div>
+    <div class="sc__info" id="scInfo"></div>
+  </div>`;
+  const imgs = $$('.sc__img img', sc), btns = $$('.sc__list button', sc), info = $('#scInfo');
+  let cur = 0, auto;
+  const paint = i => {
+    const r = ROOMS[i];
+    info.classList.remove('in'); void info.offsetWidth;
+    info.innerHTML = `<h3>${r.name}</h3><p>${r.short}</p>
+      <div class="sc__cta"><a class="sc__more" href="habitacion.html?r=${r.slug}">Ver más</a>
+        <div class="sc__seg">${TARIFAS.plans.map(p => `<a href="producto.html?r=${r.slug}&plan=${p.id}"><small>Reservar</small><span>${p.id === 'noche' ? 'Toda la noche' : '3 horas'}</span><b>${Q(p.price)}</b></a>`).join('')}</div></div>`;
+    info.classList.add('in');
+  };
+  const go = (i, user) => {
+    cur = i; imgs.forEach((m, k) => m.classList.toggle('on', k === i)); btns.forEach((m, k) => { m.classList.toggle('on', k === i); m.setAttribute('aria-selected', k === i); });
+    paint(i); clearInterval(auto); if (!user) return; auto = null;
+  };
+  btns.forEach((b, i) => { b.addEventListener('click', () => go(i, true)); b.addEventListener('mouseenter', () => matchMedia('(hover:hover)').matches && go(i, true)); });
+  paint(0);
+  auto = setInterval(() => go((cur + 1) % ROOMS.length), 7000);
+}
+
 const tar = $('#tarifas');
 if (tar) {
   tar.innerHTML = TARIFAS.plans.map(p => `
