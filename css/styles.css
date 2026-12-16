@@ -1077,3 +1077,19 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
   .pano .sc__seg{width:100%}.pano .sc__seg a{flex:1;justify-items:center}
 }
 @media (min-width:901px){.pano__arrows{margin-right:84px}}
+
+
+/* ===== inicio: habitaciones en cuadrícula editorial ===== */
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3vw,44px) clamp(18px,2vw,28px);height:auto;min-height:0}
+.hg{display:grid;gap:20px;color:#fff}
+.hg__img{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:#0a1a3a}
+.hg__img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter .6s}
+.hg:hover .hg__img img{transform:scale(1.04)}
+.hg__img::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--mood);box-shadow:0 0 22px 3px var(--mood);opacity:.85}
+.hg__cap{display:grid;gap:8px;padding-bottom:20px;border-bottom:1px solid rgba(214,222,240,.2);transition:border-color .4s}
+.hg:hover .hg__cap{border-color:rgba(255,255,255,.7)}
+.hg__cap b{font:300 clamp(1.7rem,2.4vw,2.2rem)/1.1 var(--serif);font-weight:300}
+.hg__cap small{font-size:.97rem;line-height:1.55;color:#b4bfd8;max-width:36ch}
+.hg__cap em{font:400 .7rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;font-style:normal;color:#dfe5f1;margin-top:6px}
+@media (max-width:1000px){.hgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.hgrid{grid-template-columns:1fr;gap:34px}.hg__img{aspect-ratio:4/3.3}}

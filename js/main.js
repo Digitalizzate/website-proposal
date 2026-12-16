@@ -76,19 +76,12 @@ $$('[data-reserve]').forEach(b => b.addEventListener('click', e => {
 /* ========== render: home ========== */
 const panels = $('#panels');
 if (panels) {
+  panels.className = 'hgrid';
   panels.innerHTML = ROOMS.map((r, i) => `
-  <a class="panel${i === 0 ? ' is-on' : ''}" href="habitacion.html?r=${r.slug}" style="--mood:${r.mood}" data-cursor="Ver">
-    <img src="${IMG(r.cover)}" alt="Habitación ${r.name}" loading="lazy">
-    <span class="panel__num">0${i + 1}</span>
-    <span class="panel__price">Desde Q300</span>
-    <span class="panel__vert">${r.name}</span>
-    <div class="panel__info"><span class="kick">${r.kicker}</span><h3>${r.name}</h3><p>${r.short}</p>
-      <span class="link-arrow">Ver habitación ${ico('arrow')}</span></div>
-    <i class="panel__glow"></i>
+  <a class="hg" href="habitacion.html?r=${r.slug}" style="--mood:${r.mood};--d:${(i % 3) * .1}s" data-reveal>
+    <span class="hg__img"><img src="${IMG(r.cover)}" alt="${r.name}" loading="lazy"></span>
+    <span class="hg__cap"><b>${r.name}</b><small>${r.short}</small><em>Ver habitación</em></span>
   </a>`).join('');
-  const ps = $$('.panel', panels);
-  const act = p => ps.forEach(x => x.classList.toggle('is-on', x === p));
-  ps.forEach(p => { p.addEventListener('mouseenter', () => act(p)); p.addEventListener('focus', () => act(p)); });
 }
 const pk = $('#pk');
 if (pk) {
