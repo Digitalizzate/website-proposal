@@ -89,8 +89,8 @@
 <div class="drawer" id="drawer" aria-hidden="true">
   <nav>
     <a href="index.html">Inicio</a>
-    <a href="habitaciones.html">Habitaciones</a>
-    <a href="index.html#paquetes">Paquetes</a>
+    <details><summary>Habitaciones</summary><div class="dsub"><a href="habitaciones.html">Ver todas</a><span id="drawRooms"></span></div></details>
+    <details><summary>Paquetes</summary><div class="dsub" id="drawPk"></div></details>
     <a href="promociones.html">Promociones</a>
     <a href="contacto.html">Contacto</a>
   </nav>
@@ -104,11 +104,7 @@
 
 <section class="hero" id="top">
   <div class="hero__slides">
-    <div class="hero__slide" data-name="Jacuzzi"><img src="assets/img/jacuzzi-4.webp" alt="Habitación con jacuzzi privado" fetchpriority="high"></div>
-    <div class="hero__slide" data-name="Techo Panorámico"><img src="assets/img/techo-4.webp" alt="Habitación con techo panorámico"></div>
-    <div class="hero__slide" data-name="Cama Redonda"><img src="assets/img/redonda-4.webp" alt="Habitación con cama redonda"></div>
-    <div class="hero__slide" data-name="Pole Dance"><img src="assets/img/pole-2.webp" alt="Habitación pole dance"></div>
-    <div class="hero__slide" data-name="Mini Suites"><img src="assets/img/mini-2.webp" alt="Mini suites"></div>
+    <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/video/hero.jpg" aria-hidden="true"><source src="assets/video/hero.mp4" type="video/mp4"></video>
   </div>
   <div class="hero__shade"></div>
   <div class="wrap hero__body">
@@ -119,10 +115,6 @@
       <a class="btn btn--silver" href="habitaciones.html"><span>Reservar ahora</span><svg class="ico"><use href="#i-arrow"/></svg></a>
       <a class="btn" href="habitaciones.html"><span>Ver habitaciones</span></a>
     </div>
-  </div>
-  <div class="hero__meta" data-reveal data-d=".8s">
-    <span class="hero__label" id="heroLabel">01 — Jacuzzi</span>
-    <div class="hero__dots"><button aria-label="Diapositiva 1"><i></i></button><button aria-label="Diapositiva 2"><i></i></button><button aria-label="Diapositiva 3"><i></i></button><button aria-label="Diapositiva 4"><i></i></button><button aria-label="Diapositiva 5"><i></i></button></div>
   </div>
   <a class="hero__scroll" href="#habitaciones" aria-label="Bajar"><span>Descubre</span><i></i></a>
 </section>

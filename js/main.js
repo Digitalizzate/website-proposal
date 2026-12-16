@@ -37,6 +37,9 @@ const mega = $('#navMega');
 if (mega) mega.innerHTML = ROOMS.map(r => `<a href="habitacion.html?r=${r.slug}"><img src="${IMG(r.cover, 1)}" alt="" loading="lazy" width="64" height="64"><span><b>${r.name}</b><small>${r.kicker}</small></span></a>`).join('');
 const navPk = $('#navPk');
 if (navPk) navPk.innerHTML = PACKAGES.map(p => `<a href="paquete.html?p=${p.id}"><img src="${IMG(p.img, 1)}" alt="" loading="lazy" width="64" height="64"><span><b>${p.name}</b><small>Q${p.price}</small></span></a>`).join('');
+const dR = $('#drawRooms'), dP = $('#drawPk');
+if (dR) dR.innerHTML = ROOMS.map(r => `<a href="habitacion.html?r=${r.slug}">${r.name}</a>`).join('');
+if (dP) dP.innerHTML = PACKAGES.map(p => `<a href="paquete.html?p=${p.id}">${p.name}</a>`).join('');
 const foot = $('#footRooms');
 if (foot) foot.innerHTML = ROOMS.map(r => `<li><a href="habitacion.html?r=${r.slug}">${r.name}</a></li>`).join('');
 const navEl = $('#nav');
@@ -88,7 +91,7 @@ if (pk) {
   pk.innerHTML = PACKAGES.map(p => `
   <article class="pk__card" data-tilt data-cursor="Ver">
     <img src="${IMG(p.img)}" alt="${p.name}" loading="lazy"><i class="pk__shine"></i>
-    <div class="pk__body"><div class="pk__price">${Q(p.price)}<small>desde</small></div><h3>${p.name}</h3><p>${p.text}</p>
+    <div class="pk__body"><div class="pk__head"><h3>${p.name}</h3><div class="pk__price">${Q(p.price)}</div></div><p>${p.text}</p>
     <a class="link-arrow" href="paquete.html?p=${p.id}">Ver más ${ico('arrow')}</a></div>
   </article>`).join('');
 }
@@ -282,7 +285,8 @@ if (pp) {
         ${p.long.map(t => `<p class="lead" style="margin-bottom:20px" data-reveal>${t}</p>`).join('')}
         <h3 class="h-md" style="margin-top:60px" data-reveal>El paquete <em>incluye</em></h3>
         <ul class="amen amen--check">${p.includes.map(a => `<li data-reveal>${ico('check')}<span>${a[1]}</span></li>`).join('')}</ul>
-        <div class="masonry" style="margin-top:60px">${p.images.map((n, i) => `<figure data-reveal data-cursor="Ampliar"><img src="${IMG(n, 1)}" data-full="${IMG(n)}" data-lightbox="pkg" alt="${p.name} — foto ${i + 1}" loading="lazy"></figure>`).join('')}</div>
+        ${p.video ? `<h3 class="h-md" style="margin-top:60px" data-reveal>Mira el <em>paquete</em></h3><div class="pvideo" data-reveal><video controls playsinline preload="none" poster="${p.poster}"><source src="${p.video}" type="video/mp4"></video></div>` : ''}
+        <div class="masonry" style="margin-top:50px">${p.images.map((n, i) => `<figure data-reveal data-cursor="Ampliar"><img src="${IMG(n, 1)}" data-full="${IMG(n)}" data-lightbox="pkg" alt="${p.name} — foto ${i + 1}" loading="lazy"></figure>`).join('')}</div>
       </div>
       <aside class="rside" id="reservar-paquete" data-reveal="left">
         <p class="eyebrow">Paquete</p>
@@ -295,7 +299,7 @@ if (pp) {
   </section>
   <section class="section silver">
     <div class="wrap"><div class="sec-head"><h2 class="h-lg split">Otros <em>paquetes</em></h2></div>
-      <div class="pk pk--2">${PACKAGES.filter(x => x !== p).map(x => `<article class="pk__card" data-tilt data-cursor="Ver"><img src="${IMG(x.img)}" alt="${x.name}" loading="lazy"><i class="pk__shine"></i><div class="pk__body"><div class="pk__price">${Q(x.price)}</div><h3>${x.name}</h3><p>${x.text}</p><a class="link-arrow" href="paquete.html?p=${x.id}">Ver más ${ico('arrow')}</a></div></article>`).join('')}</div></div>
+      <div class="pk pk--2">${PACKAGES.filter(x => x !== p).map(x => `<article class="pk__card" data-tilt data-cursor="Ver"><img src="${IMG(x.img)}" alt="${x.name}" loading="lazy"><i class="pk__shine"></i><div class="pk__body"><div class="pk__head"><h3>${x.name}</h3><div class="pk__price">${Q(x.price)}</div></div><p>${x.text}</p><a class="link-arrow" href="paquete.html?p=${x.id}">Ver más ${ico('arrow')}</a></div></article>`).join('')}</div></div>
   </section>`;
 }
 

@@ -71,17 +71,17 @@ const PACKAGES = [
     title: '¡Celebra tu aniversario en autohotel Balmoral!',
     long: ['En autohotel Balmoral sabemos que los aniversarios son momentos únicos que merecen celebrarse en un ambiente íntimo y especial. Nuestro Paquete Aniversario está diseñado para disfrutar en pareja, combinando privacidad, comodidad y una atmósfera romántica pensada para reconectar y celebrar el amor.', 'La habitación se prepara con una decoración sobria y elegante que incluye globos y serpentinas, ramo de rosas, globo metálico y banner de Feliz Aniversario. El jacuzzi con burbujas y la botella de vino espumante completan la experiencia, creando el escenario perfecto para una celebración inolvidable.'],
     includes: [['sparkle', 'Globos y serpentinas'], ['sparkle', 'Ramo de rosas'], ['sparkle', 'Globo metálico'], ['sparkle', 'Banner de Feliz Aniversario'], ['jacuzzi', 'Jacuzzi con burbujas'], ['wine', 'Botella de vino espumante']],
-    images: ['paquete-aniversario'] },
+    images: ['paquete-aniversario', 'paquete-aniversario-2', 'paquete-aniversario-3', 'paquete-aniversario-4', 'paquete-aniversario-5', 'paquete-aniversario-6'], video: 'assets/video/paquete-aniversario.mp4', poster: 'assets/video/paquete-aniversario.jpg' },
   { id: 'cumpleanos', name: 'Paquete Cumpleaños', price: 300, img: 'paquete-cumple', text: 'Celebración diferente para disfrutar una fecha especial.',
     title: '¡Celebra tu cumpleaños en Autohotel Balmoral!',
     long: ['En Autohotel Balmoral sabemos que un cumpleaños es un momento especial que merece una celebración diferente. Nuestro Paquete de Cumpleaños transforma la habitación en un ambiente festivo e íntimo, con decoración de globos y serpentinas, un pastel listo para disfrutar, letras con globos, un globo metálico y un hermoso ramo de rosas que añade un detalle elegante. Además, las burbujas en el jacuzzi crean el escenario perfecto para relajarse y disfrutar la ocasión.', 'Cada celebración se vive con total privacidad, limpieza impecable y atención discreta, para que solo te concentres en disfrutar el momento. Ya sea una sorpresa romántica, un escape divertido o una experiencia diferente en pareja, Autohotel Balmoral convierte tu cumpleaños en una noche inolvidable.'],
     includes: [['sparkle', 'Decoración de globos y serpentinas'], ['sparkle', 'Pastel'], ['sparkle', 'Letras con globos'], ['sparkle', 'Globo metálico'], ['sparkle', 'Ramo de rosas'], ['jacuzzi', 'Burbujas en el jacuzzi']],
-    images: ['paquete-cumple', 'paquete-cumple-2'] },
+    images: ['paquete-cumple', 'paquete-cumple-2', 'paquete-cumple-3', 'paquete-cumple-4', 'paquete-cumple-5'], video: 'assets/video/paquete-cumpleanos.mp4', poster: 'assets/video/paquete-cumpleanos.jpg' },
   { id: 'romantico', name: 'Paquete Romántico', price: 300, img: 'paquete-romantico', text: 'Espacio íntimo creado para emociones intensas.',
     title: '¡Vive un momento romántico en autohotel Balmoral!',
     long: ['En autohotel Balmoral creemos que el romance se vive mejor en un espacio íntimo, privado y cuidadosamente preparado. El Paquete Romántico está diseñado para sorprender, conectar y disfrutar de una experiencia especial en pareja, lejos de la rutina.', 'La habitación se ambienta con pétalos y velas que crean un entorno cálido y envolvente. El jacuzzi con burbujas, el ramo de rosas, la botella de vino espumante y las fresas con chocolate completan una experiencia pensada para despertar los sentidos y convertir la noche en un recuerdo inolvidable.'],
     includes: [['sparkle', 'Pétalos y velas'], ['jacuzzi', 'Jacuzzi con burbujas'], ['sparkle', 'Ramo de rosas'], ['wine', 'Botella de vino espumante'], ['sparkle', 'Fresas con chocolate']],
-    images: ['paquete-romantico', 'petalos-1', 'petalos-2', 'cena-romantica'] }
+    images: ['paquete-romantico', 'petalos-1', 'petalos-2', 'cena-romantica', 'paquete-romantico-2', 'paquete-romantico-3', 'paquete-romantico-4', 'paquete-romantico-5', 'paquete-romantico-6'], video: 'assets/video/paquete-romantico.mp4', poster: 'assets/video/paquete-romantico.jpg' }
 ];
 
 /* Productos de reserva: cada habitación genera dos (3 horas y nocturna), como en WooCommerce */

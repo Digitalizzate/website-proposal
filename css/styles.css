@@ -1093,3 +1093,53 @@ body.is-ready .preloader{transform:translateY(-100%);visibility:hidden}
 .hg__cap em{font:400 .7rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;font-style:normal;color:#dfe5f1;margin-top:6px}
 @media (max-width:1000px){.hgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.hgrid{grid-template-columns:1fr;gap:34px}.hg__img{aspect-ratio:4/3.3}}
+
+
+/* ===== ajustes de esta ronda ===== */
+/* botones sobre fondos oscuros: blanco con azulado (sin transparencia) */
+.hero .btn:not(.btn--silver),.cta .btn:not(.btn--silver),#habitaciones .btn,.rc .rc__more,.rside .btn:not(.btn--silver),.exp .btn:not(.btn--silver){background:linear-gradient(110deg,#fff,#bcc6dd 55%,#eef2fb);color:#0a1a3a;border-color:transparent}
+.hero .btn:not(.btn--silver)::before,.cta .btn:not(.btn--silver)::before,#habitaciones .btn::before,.rc .rc__more::before,.rside .btn:not(.btn--silver)::before,.exp .btn:not(.btn--silver)::before{background:linear-gradient(110deg,#e4e9f5,#a9b8da 55%,#dfe6f5);opacity:0}
+.hero .btn:not(.btn--silver):hover,.cta .btn:not(.btn--silver):hover,#habitaciones .btn:hover,.rc .rc__more:hover,.rside .btn:not(.btn--silver):hover,.exp .btn:not(.btn--silver):hover{color:#0a1a3a;border-color:transparent}
+.hero .btn:not(.btn--silver):hover::before,.cta .btn:not(.btn--silver):hover::before,#habitaciones .btn:hover::before,.rc .rc__more:hover::before,.rside .btn:not(.btn--silver):hover::before,.exp .btn:not(.btn--silver):hover::before{opacity:1}
+.hero .btn span,.cta .btn span,#habitaciones .btn span{position:relative}
+
+/* paquetes: título a la izquierda y precio a la derecha, a la misma altura */
+.pk__head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.pk__head h3{font:400 1.7rem/1.1 var(--serif)}
+.pk__head .pk__price{font:300 1.9rem/1 var(--serif);white-space:nowrap}
+.pk__price small{display:none}
+@media (max-width:900px){.pk__head .pk__price{font-size:1.7rem}.pk__head h3{font-size:1.4rem}}
+
+/* textos de los encabezados: todo a la izquierda, sin chocar con la imagen */
+@media (min-width:901px){
+  .phero .wrap>*{max-width:min(600px,50%)}
+  .phero .wrap h1.h-xl,.phero .wrap .h-xl{font-size:clamp(2.4rem,4.3vw,4.2rem)}
+  .rhero__body>*{max-width:min(600px,50%)}
+  .rhero__body .h-xl{font-size:clamp(2.4rem,4.6vw,4.6rem)}
+}
+.phero--flat .wrap>*{max-width:min(560px,48%)}
+
+/* contacto: la mitad del espacio sobre las tarjetas */
+.section--tight{padding-top:calc(clamp(80px,11vw,170px) / 2)}
+
+/* video de los paquetes */
+.pvideo{border-radius:18px;overflow:hidden;background:#000;box-shadow:0 26px 60px rgba(10,26,58,.25);margin-top:22px}
+.pvideo video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+
+/* menú responsive: letra más pequeña y acordeones */
+.drawer{padding-top:96px;justify-content:flex-start}
+.drawer nav{gap:0}
+.drawer nav>a,.drawer nav summary{font:300 clamp(1.45rem,6vw,1.8rem)/1.2 var(--serif);padding:15px 0;border-bottom:1px solid rgba(214,222,240,.14);display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer;color:#fff}
+.drawer nav summary::-webkit-details-marker{display:none}
+.drawer nav summary::after{content:"+";font:300 1.5rem/1 var(--sans);color:var(--silver);transition:transform .3s}
+.drawer nav details[open] summary::after{transform:rotate(45deg)}
+.drawer nav>*{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.drawer.is-open nav>*{opacity:1;transform:none}
+.drawer nav .dsub{display:grid;padding:4px 0 12px 14px}
+.drawer nav .dsub a,.drawer nav .dsub span a{font:400 1rem/1.3 var(--sans);letter-spacing:.04em;padding:11px 0;color:#c7cfe0;border:0;display:block;opacity:1;transform:none}
+.drawer nav .dsub span{display:grid}
+.drawer__foot{margin-top:auto;padding-top:26px}
+@media (max-width:700px){.hero__body{padding-bottom:42px}}
+.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){.hero__video{display:none}.hero__slides{background:url(../assets/video/hero.jpg) center/cover}}
+@media (max-width:700px){.hero{min-height:calc(100svh - 52px);height:auto}}
