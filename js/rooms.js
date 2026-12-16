@@ -11,7 +11,7 @@ const WA = '50230773346';
 
 const ROOMS = [
   {
-    slug: 'jacuzzi', full: 'Habitación Jacuzzi', name: 'Jacuzzi', kicker: 'Jacuzzi privado', mood: '#4fd1ff',
+    slug: 'jacuzzi', full: 'Jacuzzi', name: 'Jacuzzi', kicker: 'Jacuzzi privado', mood: '#4fd1ff',
     short: 'Habitación con jacuzzi privado, ideal para relajarte y disfrutar en pareja con total privacidad.',
     title: 'Conoce nuestro Jacuzzi',
     long: 'En Autohotel Balmoral ofrecemos un espacio íntimo, moderno y cuidadosamente diseñado para disfrutar en pareja, donde la comodidad, la privacidad y un ambiente sofisticado se combinan para crear una experiencia de relajación absoluta. La habitación con jacuzzi privado transforma cada visita en un momento único, ideal para desconectarse de la rutina y compartir una noche especial, con atención discreta, limpieza impecable y todos los detalles pensados para que solo te concentres en disfrutar.',
@@ -20,7 +20,7 @@ const ROOMS = [
     amenities: [['ac','Aire acondicionado'],['tv','TV smart'],['stream','Streamings'],['bath','Baño completo'],['shower','Ducha con agua caliente'],['wifi','WiFi'],['jacuzzi','Jacuzzi privado'],['bed','Cama matrimonial'],['palette','Temáticas distintas'],['pillow','Sex pillow (a solicitud)'],['dryer','Secadora de pelo (a solicitud)']]
   },
   {
-    slug: 'pole-dance', full: 'Habitación Pole dance', name: 'Pole Dance', kicker: 'Pista y barra de pole', mood: '#9a6bff',
+    slug: 'pole-dance', full: 'Pole Dance', name: 'Pole Dance', kicker: 'Pista y barra de pole', mood: '#9a6bff',
     short: 'Habitación equipada con barra de pole dance para una experiencia diferente y divertida en pareja.',
     title: '¡Vive una experiencia intensa y diferente en Autohotel Balmoral!',
     long: 'En Autohotel Balmoral creamos espacios pensados para romper la rutina y vivir experiencias fuera de lo común. La Habitación Pole Dance está diseñada para parejas que buscan diversión, conexión y un ambiente atrevido en total privacidad. Equipada con barra de pole dance, iluminación ambiental y una atmósfera moderna y sofisticada, esta habitación invita a explorar, jugar y disfrutar sin prisas. Ideal para celebrar una ocasión especial o simplemente dejarse llevar por una experiencia íntima, diferente y memorable en un entorno cómodo, limpio y discreto.',
@@ -29,7 +29,7 @@ const ROOMS = [
     amenities: [['ac','Aire acondicionado'],['tv','TV smart'],['stream','Streamings'],['bath','Baño completo'],['shower','Ducha con agua caliente'],['pole','Pista con barra de pole dance'],['wifi','WiFi'],['sparkle','Luces LED ultravioleta'],['bed','Cama matrimonial'],['sparkle','Techo con estrellas y figuras'],['pillow','Sex pillow (a solicitud)'],['dryer','Secadora de pelo (a solicitud)']]
   },
   {
-    slug: 'cama-redonda', full: 'Habitación Cama redonda', name: 'Cama Redonda', kicker: 'Espejos y luz perimetral', mood: '#ff8ac2',
+    slug: 'cama-redonda', full: 'Cama Redonda', name: 'Cama Redonda', kicker: 'Espejos y luz perimetral', mood: '#ff8ac2',
     short: 'Habitación con cama redonda y ambiente acogedor para una experiencia única en pareja.',
     title: '¡Descubre una forma diferente de disfrutar en Autohotel Balmoral!',
     long: 'En Autohotel Balmoral diseñamos cada espacio para crear experiencias únicas en pareja. La Habitación Cama Redonda ofrece un ambiente elegante, cómodo y sugerente, ideal para quienes buscan salir de lo tradicional y vivir una noche especial. Su cama redonda se convierte en el centro de la experiencia, acompañada de una iluminación cálida y una ambientación pensada para el descanso, la conexión y la intimidad. Es perfecta para celebrar una ocasión especial o simplemente disfrutar de un momento diferente en un entorno privado, limpio y con atención discreta.',
@@ -38,7 +38,7 @@ const ROOMS = [
     amenities: [['ac','Aire acondicionado'],['tv','TV smart'],['stream','Streamings'],['bath','Baño completo'],['shower','Ducha con agua caliente'],['wifi','WiFi'],['bed','Base de cama redonda'],['mirror','Espejos alrededor de la cama'],['swing','Columpio tántrico (a solicitud, hab. #7)'],['pillow','Sex pillow (a solicitud)'],['dryer','Secadora de pelo (a solicitud)']]
   },
   {
-    slug: 'techo-panoramico', full: 'Habitación Techo panorámico', name: 'Techo Panorámico', kicker: 'Techo iluminado', mood: '#ffb454',
+    slug: 'techo-panoramico', full: 'Techo Panorámico', name: 'Techo Panorámico', kicker: 'Techo iluminado', mood: '#ffb454',
     short: 'Habitación con techo panorámico para una experiencia exclusiva y diferente.',
     title: 'Disfruta una habitación exclusiva con techo panorámico',
     long: 'En Autohotel Balmoral creamos espacios pensados para sorprender y desconectar de la rutina. La Habitación Techo Panorámico ofrece una experiencia íntima y relajante, donde la luz y la amplitud del espacio transforman cada momento en algo especial. Su techo panorámico aporta una sensación única de libertad y exclusividad, combinada con una ambientación moderna, privacidad total y un entorno cómodo diseñado para disfrutar en pareja. Es la elección ideal para quienes buscan una noche diferente, llena de sensaciones y tranquilidad en un ambiente discreto y elegante.',
@@ -47,7 +47,7 @@ const ROOMS = [
     amenities: [['ac','Aire acondicionado'],['tv','TV smart'],['stream','Streamings'],['bath','Baño completo'],['shower','Ducha con agua caliente'],['wifi','WiFi'],['roof','Techo iluminado con tema erótico'],['bed','Cama matrimonial'],['pillow','Sex pillow (a solicitud)'],['dryer','Secadora de pelo (a solicitud)']]
   },
   {
-    slug: 'sillon-tantrico', full: 'Habitación Sillón tántrico', name: 'Sillón Tántrico', kicker: 'Sillón curvo + guía de poses', mood: '#ff4d5e',
+    slug: 'sillon-tantrico', full: 'Sillón Tántrico', name: 'Sillón Tántrico', kicker: 'Sillón curvo + guía de poses', mood: '#ff4d5e',
     short: 'Habitación con sillón tántrico en un ambiente privado, cómodo y elegante.',
     title: 'Descubre nuestra habitación con sillón tántrico',
     long: 'En Autohotel Balmoral diseñamos espacios pensados para vivir experiencias únicas en pareja. La Habitación con Sillón Tántrico ofrece un ambiente privado, cómodo y especial, ideal para quienes buscan salir de la rutina y disfrutar de un momento diferente. Su sillón tántrico se integra en una ambientación cuidada, con iluminación suave y total privacidad, creando el escenario perfecto para relajarse, compartir y vivir una estancia distinta en un entorno limpio, seguro y con atención discreta.',
@@ -56,7 +56,7 @@ const ROOMS = [
     amenities: [['ac','Aire acondicionado'],['tv','TV smart'],['stream','Streamings'],['bath','Baño completo'],['shower','Ducha con agua caliente'],['wifi','WiFi'],['sofa','Sillón curvo tántrico'],['book','Instructivo con poses'],['bed','Cama matrimonial'],['pillow','Sex pillow (a solicitud)'],['dryer','Secadora de pelo (a solicitud)']]
   },
   {
-    slug: 'mini-suites', full: 'Mini suites', name: 'Mini Suites', kicker: 'Confort y privacidad', mood: '#4d7cff',
+    slug: 'mini-suites', full: 'Mini Suites', name: 'Mini Suites', kicker: 'Confort y privacidad', mood: '#4d7cff',
     short: 'Mini suites cómodas y privadas, ideales para una estancia relajada en pareja.',
     title: 'El lugar perfecto para desconectarte y disfrutar en pareja',
     long: 'Las Mini Suites de Autohotel Balmoral están pensadas para quienes buscan una estancia cómoda, tranquila y privada. Su diseño funcional y acogedor crea un ambiente ideal para relajarse y disfrutar de un momento especial en pareja. Con espacios amplios, ambientación agradable y atención discreta, nuestras mini suites son perfectas tanto para una escapada corta como para pasar la noche completa, ofreciendo confort, privacidad y una experiencia agradable en todo momento.',
