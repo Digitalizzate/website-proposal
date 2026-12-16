@@ -19,7 +19,7 @@ function waLink(o) {
     `• Plan: ${plan.name} (${Q(plan.price)})`,
     `• Fecha: ${fmtDate(o.date)}`,
     `• Hora de entrada: ${o.plan === 'noche' ? '20:00' : (o.time || 'por definir')}`,
-    '', 'Entiendo que se cobra un fee de Q100 por gastos administrativos y que debo reservar con 24 horas de anticipación.'];
+    '', `Entiendo que al reservar se cobra un fee de Q100 por gastos administrativos.`];
   return `https://wa.me/${WA}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
 
@@ -29,10 +29,10 @@ function bookingFields(preRoom) {
     <select name="room">${ROOMS.map(r => `<option ${r.name === preRoom ? 'selected' : ''}>${r.name}</option>`).join('')}</select></div>
   <div class="f f--sel"><label>Plan</label>
     <select name="plan">${TARIFAS.plans.map(p => `<option value="${p.id}">${p.name} · ${Q(p.price)}</option>`).join('')}</select></div>
-  <div class="f"><label>Fecha</label><input type="date" name="date" min="${todayPlus(1)}" value="${todayPlus(1)}" required></div>
+  <div class="f"><label>Fecha</label><input type="date" name="date" min="${todayPlus(2)}" value="${todayPlus(2)}" required></div>
   <div class="f"><label>Hora de entrada</label><input type="time" name="time" min="06:00" max="23:00" value="20:00" step="1800"></div>
-  <button class="btn btn--silver go" type="submit"><span>Reservar</span>${ico('wa')}</button>
-  <p class="rform__note"><span><b>3 horas Q300</b> · <b>Toda la noche Q350</b> · Fee administrativo Q100</span><span>Reserva con 24 h de anticipación</span></p>`;
+  <button class="btn btn--silver go" type="submit"><span>Reservar</span>${ico('arrow')}</button>
+  <p class="rform__note"><span><b>3 horas Q300</b> · <b>Toda la noche Q350</b></span><span>Confirmas los detalles en el siguiente paso</span></p>`;
 }
 function wireBooking(form) {
   const plan = $('[name=plan]', form), time = $('[name=time]', form);
@@ -42,7 +42,7 @@ function wireBooking(form) {
     e.preventDefault();
     const d = Object.fromEntries(new FormData(form));
     d.time = time.value;
-    window.open(waLink(d), '_blank', 'noopener');
+    location.href = 'reservar.html?' + new URLSearchParams(d).toString();
   });
 }
 $$('form[data-booking]').forEach(f => { f.innerHTML = bookingFields(f.dataset.room); wireBooking(f); });
@@ -78,19 +78,12 @@ if (burger) {
   $$('a', drawer).forEach(a => a.addEventListener('click', () => toggle(false)));
 }
 
-/* ========== modal de reserva ========== */
-const modal = $('#reserveModal');
-if (modal) {
-  const f = $('form', modal); f.innerHTML = bookingFields(); wireBooking(f);
-  const close = () => { modal.hidden = true; document.body.classList.remove('is-locked'); };
-  $$('[data-close]', modal).forEach(b => b.addEventListener('click', close));
-  addEventListener('keydown', e => e.key === 'Escape' && close());
-  $$('[data-reserve]').forEach(b => b.addEventListener('click', e => {
-    const inline = $('#reservar');
-    if (inline) { e.preventDefault(); inline.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-    e.preventDefault(); modal.hidden = false; document.body.classList.add('is-locked');
-  }));
-}
+/* ========== botones de reserva ========== */
+$$('[data-reserve]').forEach(b => b.addEventListener('click', e => {
+  e.preventDefault();
+  const inline = $('#reservar');
+  if (inline) inline.scrollIntoView({ behavior: 'smooth', block: 'center' }); else location.href = 'reservar.html';
+}));
 
 /* ========== render: home ========== */
 const panels = $('#panels');
@@ -151,7 +144,7 @@ if (tar) {
   tar.innerHTML = TARIFAS.plans.map(p => `
   <div class="tar__card spot" data-reveal>
     <h3>${p.name}</h3><div class="tar__price"><small>Q</small>${p.price}</div><p>${p.desc}</p>
-    <ul><li>${ico('check')}Mismas tarifas en todas las habitaciones</li><li>${ico('check')}Reserva con 24 h de anticipación</li><li>${ico('check')}Fee administrativo de Q100 al reservar</li></ul>
+    <ul><li>${ico('check')}Mismas tarifas en todas las habitaciones</li><li>${ico('check')}Elige hora de entrada dentro del horario</li></ul>
     <button class="btn btn--silver" data-reserve><span>Reservar este plan</span>${ico('arrow')}</button>
   </div>`).join('');
 }
@@ -207,11 +200,11 @@ if (rp) {
         <form id="sideForm" style="display:grid;gap:18px">
           ${TARIFAS.plans.map((p, i) => `<label class="opt"><input type="radio" name="plan" value="${p.id}" ${i ? '' : 'checked'}><b>${p.name}<span>${Q(p.price)}</span></b><small>${p.desc}</small></label>`).join('')}
           <div class="two">
-            <div class="f"><label class="l">Fecha</label><input type="date" name="date" min="${todayPlus(1)}" value="${todayPlus(1)}" required></div>
+            <div class="f"><label class="l">Fecha</label><input type="date" name="date" min="${todayPlus(2)}" value="${todayPlus(2)}" required></div>
             <div class="f"><label class="l">Entrada</label><input type="time" name="time" min="06:00" max="23:00" value="20:00" step="1800"></div>
           </div>
-          <button class="btn btn--silver btn--block" type="submit"><span>Reservar por WhatsApp</span>${ico('wa')}</button>
-          <p class="fine">${TARIFAS.notice} ${TARIFAS.fee}</p>
+          <button class="btn btn--silver btn--block" type="submit"><span>Continuar con la reserva</span>${ico('arrow')}</button>
+          <p class="fine">${TARIFAS.notice}</p>
         </form>
       </aside>
     </div>
@@ -246,7 +239,46 @@ if (rp) {
   const sf = $('#sideForm'), tm = $('[name=time]', sf);
   const sync = () => { const n = $('[name=plan]:checked', sf).value === 'noche'; tm.disabled = n; if (n) tm.value = '20:00'; tm.parentElement.style.opacity = n ? .45 : 1; };
   $$('[name=plan]', sf).forEach(x => x.addEventListener('change', sync)); sync();
-  sf.addEventListener('submit', e => { e.preventDefault(); const d = Object.fromEntries(new FormData(sf)); d.room = r.name; d.time = tm.value; window.open(waLink(d), '_blank', 'noopener'); });
+  sf.addEventListener('submit', e => { e.preventDefault(); const d = Object.fromEntries(new FormData(sf)); d.room = r.name; d.time = tm.value; location.href = 'reservar.html?' + new URLSearchParams(d).toString(); });
+}
+
+/* ========== página de reserva ========== */
+const rv = $('#reservaPage');
+if (rv) {
+  const q = new URLSearchParams(location.search);
+  let room = ROOMS.find(r => r.name === q.get('room')) || ROOMS[0], plan = q.get('plan') === 'noche' ? 'noche' : '3h';
+  const date0 = q.get('date') || todayPlus(2), time0 = q.get('time') || '20:00';
+  rv.innerHTML = `
+  <div class="wrap rlayout">
+    <form id="rvForm" style="display:grid;gap:46px">
+      <section><h2 class="h-md">1. Elige tu habitación</h2>
+        <div class="pick">${ROOMS.map(r => `<label class="pick__i" style="--mood:${r.mood}"><input type="radio" name="room" value="${r.name}" ${r === room ? 'checked' : ''}><img src="${IMG(r.cover, 1)}" alt="" loading="lazy"><b>${r.name}</b></label>`).join('')}</div></section>
+      <section><h2 class="h-md">2. Elige tu plan</h2>
+        <div class="plans">${TARIFAS.plans.map(p => `<label class="opt opt--light"><input type="radio" name="plan" value="${p.id}" ${p.id === plan ? 'checked' : ''}><b>${p.name}<span>${Q(p.price)}</span></b><small>${p.desc}</small></label>`).join('')}</div></section>
+      <section><h2 class="h-md">3. Fecha y hora</h2>
+        <div class="two2"><label class="f2">Fecha de entrada<input type="date" name="date" min="${todayPlus(2)}" value="${date0}" required></label>
+        <label class="f2" id="timeWrap">Hora de entrada<input type="time" name="time" min="06:00" max="23:00" value="${time0}" step="1800"></label></div>
+        <p class="mute" style="margin-top:12px">El plan de 3 horas permite entrar entre las 06:00 y las 23:00. El de toda la noche va de 20:00 a 08:00.</p></section>
+    </form>
+    <aside class="rside" style="top:100px">
+      <p class="eyebrow">Resumen</p>
+      <img id="sumImg" class="sum__img" alt="">
+      <h3 id="sumRoom"></h3>
+      <ul class="sum"><li><span id="sumPlan"></span><b id="sumPrice"></b></li><li><span>Fee administrativo al reservar</span><b>Q100</b></li><li><span>Fecha</span><b id="sumDate"></b></li></ul>
+      <button class="btn btn--silver btn--block" id="rvGo" type="button"><span>Reservar por WhatsApp</span>${ico('wa')}</button>
+      <p class="fine">Confirmamos tu reserva por WhatsApp. El fee de Q100 por gastos administrativos se cobra al momento de reservar.</p>
+    </aside>
+  </div>`;
+  const f = $('#rvForm'), tm = $('[name=time]', f);
+  const data = () => { const d = Object.fromEntries(new FormData(f)); d.time = tm.value; return d; };
+  const upd = () => {
+    const d = data(), r = ROOMS.find(x => x.name === d.room), p = TARIFAS.plans.find(x => x.id === d.plan);
+    const n = d.plan === 'noche'; tm.disabled = n; if (n) tm.value = '20:00'; $('#timeWrap').style.opacity = n ? .45 : 1;
+    $('#sumImg').src = IMG(r.cover, 1); $('#sumRoom').textContent = r.name; $('#sumPlan').textContent = p.name; $('#sumPrice').textContent = Q(p.price);
+    $('#sumDate').textContent = fmtDate(d.date);
+  };
+  f.addEventListener('input', upd); upd();
+  $('#rvGo').addEventListener('click', () => { if (f.reportValidity()) window.open(waLink(data()), '_blank', 'noopener'); });
 }
 
 /* ========== contacto ========== */

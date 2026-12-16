@@ -5,7 +5,7 @@ const TARIFAS = {
     { id: '3h',    name: 'Hospedaje 3 horas',     price: 300, desc: 'Reserva por 3 horas consecutivas, todos los días entre las 06:00 y las 23:00. Eliges la hora de entrada dentro de ese rango.' },
     { id: 'noche', name: 'Hospedaje toda la noche', price: 350, desc: 'Válida desde las 20:00 hasta las 08:00 del día siguiente. Ideal para una noche completa de descanso y privacidad.' }
   ],
-  notice: 'Todas las habitaciones manejan las mismas tarifas. La reserva debe realizarse con 24 horas de anticipación.'
+  notice: 'Todas las habitaciones manejan las mismas tarifas.'
 };
 const WA = '50230773346';
 
